@@ -414,7 +414,17 @@ const translations = {
             title: 'Work Experience',
             item1: { title: 'Django Backend Developer', company: 'Papurasan Company', date: '2025', desc: 'Developed a comprehensive workflow management system using Django, implementing automated processes that increased operational efficiency by 25%.', link: 'View Project: SornaFlow' },
             item2: { title: 'Django Backend Developer', company: 'Royal Clinic', date: '2025', desc: 'Designed and developed a complete online appointment booking system for a medical clinic with HIPAA-compliant data handling.', link: 'View Project: Royal Clinic' },
-            item3: { title: 'AI Instructor', company: 'Perjestegan Institute', date: '2025', desc: 'Teaching AI and Python programming courses. Developed comprehensive curriculum covering ML fundamentals, neural networks, and practical implementations.', link: 'Sample Project: Real Estate Prediction' }
+            item3: { title: 'AI Instructor', company: 'Perjestegan Institute', date: '2025', desc: 'Teaching AI and Python programming courses. Developed comprehensive curriculum covering ML fundamentals, neural networks, and practical implementations.', link: 'Sample Project: Real Estate Prediction' },
+            item4: {
+                    title: 'AI & Software Engineer',
+                    company: 'Khuzestan Province Industry, Mining and Trade Organization',
+                    date: 'Present - 2026',
+                    desc: 'Contributing to the development of an AI-powered intelligent system designed to support the digital transformation of the mining industry, starting in Khuzestan Province with the vision of nationwide implementation.',
+                    bullet1: 'Developing an AI-powered knowledge system based on mining industry laws, regulations, and domain-specific knowledge to provide intelligent guidance to industry professionals, companies, and stakeholders.',
+                    bullet2: 'Integrating statistical data and industry information to enable intelligent analysis, monitoring, and data-driven insights.',
+                    bullet3: 'Developing an intelligent assistant capable of answering domain-specific queries and supporting decision-making through regulatory knowledge and data analysis.',
+                    link: 'View LinkedIn Post: Bijan Project'
+                }
         },
         projects: {
             title: 'Projects', viewAll: 'More Projects →', viewCode: 'View Code →',
@@ -455,7 +465,17 @@ const translations = {
             title: 'تجربیات کاری',
             item1: { title: 'توسعه‌دهنده بک‌اند جنگو', company: 'شرکت پایورآسانبر', date: '۲۰۲۵', desc: 'توسعه یک سیستم جامع مدیریت گردش کار با استفاده از جنگو، پیاده‌سازی فرآیندهای خودکار که کارایی عملیاتی را ۲۵٪ افزایش داد.', link: 'مشاهده پروژه: سورنا فلو' },
             item2: { title: 'توسعه‌دهنده بک‌اند جنگو', company: 'کلینیک رویال', date: '۲۰۲۵', desc: 'طراحی و توسعه یک سیستم کامل نوبت‌دهی آنلاین برای کلینیک پزشکی با مدیریت داده‌های منطبق بر HIPAA.', link: 'مشاهده پروژه: کلینیک رویال' },
-            item3: { title: 'مدرس هوش مصنوعی', company: 'مؤسسه برجستگان', date: '۲۰۲۵', desc: 'تدریس دوره‌های هوش مصنوعی و برنامه‌نویسی پایتون. توسعه سرفصل‌های جامع شامل مبانی یادگیری ماشین، شبکه‌های عصبی و پیاده‌سازی‌های عملی برای اخذ دکترا.', link: 'پروژه نمونه: پیش‌بینی املاک' }
+            item3: { title: 'مدرس هوش مصنوعی', company: 'مؤسسه برجستگان', date: '۲۰۲۵', desc: 'تدریس دوره‌های هوش مصنوعی و برنامه‌نویسی پایتون. توسعه سرفصل‌های جامع شامل مبانی یادگیری ماشین، شبکه‌های عصبی و پیاده‌سازی‌های عملی برای اخذ دکترا.', link: 'پروژه نمونه: پیش‌بینی املاک' },
+                item4: {
+                    title: 'مهندس هوش مصنوعی و نرم‌افزار',
+                    company: 'اداره صنعت، معدن و تجارت استان خوزستان',
+                    date: 'اکنون - ۲۰۲۶',
+                    desc: 'مشارکت در توسعه یک سیستم هوشمند مبتنی بر هوش مصنوعی که برای حمایت از تحول دیجیتال صنعت معدن طراحی شده است، آغاز شده از استان خوزستان با چشم‌انداز پیاده‌سازی در سطح کشور.',
+                    bullet1: 'توسعه یک سیستم دانش مبتنی بر هوش مصنوعی بر اساس قوانین، مقررات و دانش تخصصی صنعت معدن برای ارائه راهنمایی هوشمند به متخصصان، شرکت‌ها و ذی‌نفعان صنعت.',
+                    bullet2: 'یکپارچه‌سازی داده‌های آماری و اطلاعات صنعت برای امکان‌پذیر ساختن تحلیل هوشمند، پایش و بینش‌های مبتنی بر داده.',
+                    bullet3: 'توسعه یک دستیار هوشمند قادر به پاسخگویی به سوالات تخصصی و پشتیبانی از تصمیم‌گیری از طریق دانش آیین‌نامه‌ای و تحلیل داده‌ها.',
+                    link: 'دیدن پست لینکدین: پروژه بیژن'
+                }
         },
         projects: {
             title: 'پروژه‌ها', viewAll: '← پروژه‌های بیشتر', viewCode: '← مشاهده کد',
@@ -496,7 +516,17 @@ const translations = {
             title: 'Berufserfahrung',
             item1: { title: 'Django Backend-Entwickler', company: 'Papurasan Unternehmen', date: '2025', desc: 'Entwicklung eines umfassenden Workflow-Management-Systems mit Django, Implementierung automatisierter Prozesse, die die operative Effizienz um 25% steigerten.', link: 'Projekt ansehen: SornaFlow' },
             item2: { title: 'Django Backend-Entwickler', company: 'Royal Clinic', date: '2025', desc: 'Entwurf und Entwicklung eines kompletten Online-Terminbuchungssystems für eine medizinische Klinik mit HIPAA-konformer Datenverarbeitung.', link: 'Projekt ansehen: Royal Clinic' },
-            item3: { title: 'KI-Dozent', company: 'Perjestegan Institut', date: '2025', desc: 'Unterrichten von KI- und Python-Programmierkursen. Entwicklung umfassender Lehrpläne zu ML-Grundlagen, neuronalen Netzen und praktischen Implementierungen.', link: 'Beispielprojekt: Immobilienpreisvorhersage' }
+            item3: { title: 'KI-Dozent', company: 'Perjestegan Institut', date: '2025', desc: 'Unterrichten von KI- und Python-Programmierkursen. Entwicklung umfassender Lehrpläne zu ML-Grundlagen, neuronalen Netzen und praktischen Implementierungen.', link: 'Beispielprojekt: Immobilienpreisvorhersage' },
+            item4: {
+                    title: 'KI- & Softwareingenieur',
+                    company: 'Industrie-, Bergbau- und Handelsorganisation der Provinz Khuzestan',
+                    date: 'Gegenwart - 2026',
+                    desc: 'Mitarbeit an der Entwicklung eines KI-gestützten intelligenten Systems zur Unterstützung der digitalen Transformation der Bergbauindustrie, beginnend in der Provinz Khuzestan mit der Vision einer landesweiten Umsetzung.',
+                    bullet1: 'Entwicklung eines KI-gestützten Wissenssystems auf Basis von Bergbaugesetzen, Vorschriften und domänenspezifischem Wissen zur intelligenten Beratung von Fachleuten, Unternehmen und Interessengruppen der Branche.',
+                    bullet2: 'Integration statistischer Daten und Brancheninformationen zur Ermöglichung intelligenter Analysen, Überwachung und datengesteuerter Erkenntnisse.',
+                    bullet3: 'Entwicklung eines intelligenten Assistenten, der domänenspezifische Anfragen beantworten und Entscheidungsprozesse durch regulatorisches Wissen und Datenanalyse unterstützen kann.',
+                    link: 'LinkedIn-Beitrag ansehen: Bijan-Projekt'
+                }
         },
         projects: {
             title: 'Projekte', viewAll: 'Mehr Projekte →', viewCode: 'Code ansehen →',
