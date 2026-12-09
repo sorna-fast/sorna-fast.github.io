@@ -1,28 +1,136 @@
+/* ==========================================================================
+   Design Tokens — Dark (default / tema-ye shab)
+   ========================================================================== */
 :root {
+    color-scheme: dark;
+
+    /* Accent — mint/teal */
+    --accent-rgb: 100, 255, 218;
+    --accent: #64ffda;
+    --accent-strong: #7affde;
+    --accent-dim: rgba(var(--accent-rgb), 0.15);
+    --accent-glow: rgba(var(--accent-rgb), 0.35);
+
+    /* Surfaces */
     --bg-primary: #070b14;
     --bg-secondary: #0c1222;
     --bg-card: #111827;
     --bg-card-hover: #151d30;
-    --accent: #64ffda;
-    --accent-dim: rgba(100, 255, 218, 0.15);
-    --accent-glow: rgba(100, 255, 218, 0.35);
+    --cert-bg: #0c1222;
+    --nav-bg: rgba(17, 24, 39, 0.75);
+    --nav-bg-scrolled: rgba(11, 16, 28, 0.9);
+    --nav-bg-solid: rgba(17, 24, 39, 0.98);
+    --menu-bg: rgba(7, 11, 20, 0.99);
+
+    /* Ghost / outline button */
+    --ghost-border: rgba(255, 255, 255, 0.25);
+    --ghost-border-hover: rgba(255, 255, 255, 0.5);
+    --ghost-bg: rgba(255, 255, 255, 0.03);
+    --ghost-bg-hover: rgba(255, 255, 255, 0.08);
+
+    /* Decorative text colors */
+    --name-shine-1: #e6f1ff;
+    --name-shine-2: #b0c4de;
+    --skill-shine-1: #b0bad8;
+    --skill-shine-2: #e6f1ff;
+    --hero-text-shadow: 0 2px 12px rgba(7, 11, 20, 0.6);
+    --noise-opacity: 0.025;
+
+    /* Text */
     --text-primary: #e6f1ff;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
-    --border: rgba(100, 255, 218, 0.08);
-    --border-hover: rgba(100, 255, 218, 0.25);
+
+    /* Lines */
+    --border: rgba(var(--accent-rgb), 0.08);
+    --border-hover: rgba(var(--accent-rgb), 0.25);
+
+    /* Gradients & shadows */
     --gradient-accent: linear-gradient(135deg, #64ffda 0%, #48c9b0 50%, #38b2a0 100%);
     --gradient-bg: radial-gradient(ellipse at 50% -20%, #112240 0%, #070b14 60%);
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
-    --shadow-accent: 0 4px 20px rgba(100, 255, 218, 0.12);
+    --shadow-accent: 0 4px 20px rgba(var(--accent-rgb), 0.12);
+
+    /* Badge tints */
+    --badge-royal: #ff6b6b;
+    --badge-royal-bg: rgba(255, 107, 107, 0.1);
+    --badge-royal-border: rgba(255, 107, 107, 0.2);
+    --badge-instructor: #ffc107;
+    --badge-instructor-bg: rgba(255, 193, 7, 0.1);
+    --badge-instructor-border: rgba(255, 193, 7, 0.2);
+
     --radius-sm: 8px;
     --radius: 12px;
     --radius-lg: 16px;
     --radius-xl: 20px;
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Light Theme — white · deep blue · black
+   ========================================================================== */
+html[data-theme="light"] {
+    color-scheme: light;
+
+    /* Accent — rich royal blue */
+    --accent-rgb: 29, 78, 216;
+    --accent: #1d4ed8;
+    --accent-strong: #1e40af;
+    --accent-dim: rgba(var(--accent-rgb), 0.09);
+    --accent-glow: rgba(var(--accent-rgb), 0.2);
+
+    /* Surfaces */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f7fd;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f7faff;
+    --cert-bg: #f4f7fd;
+    --nav-bg: rgba(255, 255, 255, 0.78);
+    --nav-bg-scrolled: rgba(255, 255, 255, 0.94);
+    --nav-bg-solid: rgba(255, 255, 255, 0.98);
+    --menu-bg: rgba(255, 255, 255, 0.99);
+
+    /* Ghost / outline button */
+    --ghost-border: rgba(11, 18, 32, 0.16);
+    --ghost-border-hover: rgba(11, 18, 32, 0.34);
+    --ghost-bg: rgba(11, 18, 32, 0.02);
+    --ghost-bg-hover: rgba(11, 18, 32, 0.05);
+
+    /* Decorative text colors */
+    --name-shine-1: #0b1220;
+    --name-shine-2: #1d4ed8;
+    --skill-shine-1: #1d4ed8;
+    --skill-shine-2: #0b1220;
+    --hero-text-shadow: 0 2px 18px rgba(255, 255, 255, 0.7);
+    --noise-opacity: 0.016;
+
+    /* Text */
+    --text-primary: #0b1220;
+    --text-secondary: #3d4859;
+    --text-muted: #677284;
+
+    /* Lines */
+    --border: rgba(11, 18, 32, 0.09);
+    --border-hover: rgba(var(--accent-rgb), 0.32);
+
+    /* Gradients & shadows */
+    --gradient-accent: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #0b1220 100%);
+    --gradient-bg: radial-gradient(ellipse at 50% -20%, #e7eeff 0%, #ffffff 62%);
+    --shadow-sm: 0 2px 10px rgba(11, 18, 32, 0.06);
+    --shadow-md: 0 10px 30px rgba(11, 18, 32, 0.08);
+    --shadow-lg: 0 18px 50px rgba(11, 18, 32, 0.12);
+    --shadow-accent: 0 6px 22px rgba(var(--accent-rgb), 0.12);
+
+    /* Badge tints — deep enough to stay readable on white */
+    --badge-royal: #b91c2c;
+    --badge-royal-bg: rgba(185, 28, 44, 0.08);
+    --badge-royal-border: rgba(185, 28, 44, 0.22);
+    --badge-instructor: #b45309;
+    --badge-instructor-bg: rgba(180, 83, 9, 0.1);
+    --badge-instructor-border: rgba(180, 83, 9, 0.24);
 }
 
 * {
@@ -58,9 +166,9 @@ body::before {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 20% 50%, rgba(100, 255, 218, 0.015) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(100, 255, 218, 0.01) 0%, transparent 50%),
-        radial-gradient(circle at 60% 80%, rgba(72, 201, 176, 0.01) 0%, transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(var(--accent-rgb), 0.015) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(var(--accent-rgb), 0.01) 0%, transparent 50%),
+        radial-gradient(circle at 60% 80%, rgba(var(--accent-rgb), 0.01) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
 }
@@ -98,7 +206,7 @@ nav {
     transform: translateX(-50%);
     width: calc(100% - 48px);
     max-width: 900px;
-    background: rgba(17, 24, 39, 0.75);
+    background: var(--nav-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border);
@@ -106,16 +214,16 @@ nav {
     padding: 6px 20px;
     z-index: 1000;
     transition: all var(--transition);
-    box-shadow: var(--shadow-md), 0 0 0 1px rgba(100, 255, 218, 0.04) inset;
+    box-shadow: var(--shadow-md), 0 0 0 1px rgba(var(--accent-rgb), 0.04) inset;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 nav.scrolled {
-    background: rgba(11, 16, 28, 0.9);
+    background: var(--nav-bg-scrolled);
     border-color: var(--border-hover);
-    box-shadow: var(--shadow-lg), 0 0 30px rgba(100, 255, 218, 0.04);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--accent-rgb), 0.04);
 }
 
 .logo {
@@ -239,7 +347,7 @@ nav.scrolled {
 }
 
 .hero h1 .actual-text {
-    background: linear-gradient(to right, #e6f1ff 0%, #b0c4de 50%, #e6f1ff 100%);
+    background: linear-gradient(to right, var(--name-shine-1) 0%, var(--name-shine-2) 50%, var(--name-shine-1) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -299,7 +407,7 @@ nav.scrolled {
     top: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(90deg, transparent 0%, #e6f1ff 40%, #64ffda 60%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, var(--name-shine-1) 40%, var(--accent) 60%, transparent 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -345,21 +453,21 @@ nav.scrolled {
 }
 
 .btn-primary:hover {
-    background: rgba(100, 255, 218, 0.08);
+    background: rgba(var(--accent-rgb), 0.08);
     transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(100, 255, 218, 0.2);
-    border-color: #7affde;
+    box-shadow: 0 8px 30px rgba(var(--accent-rgb), 0.2);
+    border-color: var(--accent-strong);
 }
 
 .btn-secondary {
     color: var(--text-primary);
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid var(--ghost-border);
+    background: var(--ghost-bg);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.5);
+    background: var(--ghost-bg-hover);
+    border-color: var(--ghost-border-hover);
     transform: translateY(-3px);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 }
@@ -404,7 +512,7 @@ section {
 #certificates {
     position: relative;
     overflow: hidden;
-    background: #0c1222 !important;
+    background: var(--cert-bg) !important;
     /* مچ با backgroundColor در CONFIG */
 }
 
@@ -439,7 +547,7 @@ section {
     transform: translateX(-50%);
     width: 2px;
     height: 100%;
-    background: linear-gradient(to bottom, transparent, var(--accent) 5%, rgba(100, 255, 218, 0.4) 50%, var(--accent) 95%, transparent);
+    background: linear-gradient(to bottom, transparent, var(--accent) 5%, rgba(var(--accent-rgb), 0.4) 50%, var(--accent) 95%, transparent);
     animation: pulseLine 3s ease-in-out infinite;
 }
 
@@ -546,20 +654,20 @@ section {
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;
-    border: 1px solid rgba(100, 255, 218, 0.2);
+    border: 1px solid rgba(var(--accent-rgb), 0.2);
     transition: all var(--transition);
 }
 
 .company-badge.royal {
-    background: rgba(255, 107, 107, 0.1);
-    color: #ff6b6b;
-    border-color: rgba(255, 107, 107, 0.2);
+    background: var(--badge-royal-bg);
+    color: var(--badge-royal);
+    border-color: var(--badge-royal-border);
 }
 
 .company-badge.instructor {
-    background: rgba(255, 193, 7, 0.1);
-    color: #ffc107;
-    border-color: rgba(255, 193, 7, 0.2);
+    background: var(--badge-instructor-bg);
+    color: var(--badge-instructor);
+    border-color: var(--badge-instructor-border);
 }
 
 .timeline-date {
@@ -570,7 +678,7 @@ section {
     font-size: 0.8rem;
     font-weight: 700;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(100, 255, 218, 0.25);
+    box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.25);
 }
 
 .timeline-desc {
@@ -641,7 +749,7 @@ section {
     border-radius: 20px;
     font-size: 0.78rem;
     font-weight: 500;
-    border: 1px solid rgba(100, 255, 218, 0.15);
+    border: 1px solid rgba(var(--accent-rgb), 0.15);
 }
 
 .project-link {
@@ -716,6 +824,45 @@ section {
 
 .certificates-track:hover {
     animation-play-state: paused;
+}
+
+/* پیام خالی بودن / خطای بارگذاری گواهینامه‌ها (تم‌پذیر) */
+.certificates-track.slider-message-wrap {
+    width: 100%;
+    justify-content: center;
+    animation: none !important;
+    transform: none !important;
+}
+
+.slider-message {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 32px 26px;
+    text-align: center;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--accent-dim);
+    color: var(--accent);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.slider-message h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.slider-message p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.slider-message.info {
+    background: var(--bg-card);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
 }
 
 @keyframes slideRTL {
@@ -819,7 +966,7 @@ section {
 
 .star {
     position: absolute;
-    background: #64ffda;
+    background: var(--accent);
     border-radius: 50%;
     animation: twinkle 3s infinite ease-in-out;
 }
@@ -879,7 +1026,7 @@ section {
     border-radius: 25px;
     font-weight: 600;
     font-size: 0.85rem;
-    background: linear-gradient(to right, #b0bad8 0%, #e6f1ff 50%, #b0bad8 100%);
+    background: linear-gradient(to right, var(--skill-shine-1) 0%, var(--skill-shine-2) 50%, var(--skill-shine-1) 100%);
     background-size: 200% auto;
     background-position: 0%;
     -webkit-background-clip: text;
@@ -956,12 +1103,13 @@ footer {
         transform: none;
         border-radius: 40px;
         padding: 6px 16px;
-        background: rgba(17, 24, 39, 0.98);
+        background: var(--nav-bg-solid);
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
     }
 
     nav .container {
@@ -977,15 +1125,14 @@ footer {
         position: static !important;
         gap: 3px;
         padding: 2px;
-        margin-right: 8px;
-        background: rgba(100, 255, 218, 0.08);
+        margin: 0;
+        background: var(--accent-dim);
         border-radius: 18px;
         border: 1px solid var(--border-hover);
     }
 
     html[dir="rtl"] .lang-switcher {
-        margin-right: 0;
-        margin-left: 8px;
+        margin: 0;
     }
 
     .lang-btn {
@@ -1006,7 +1153,7 @@ footer {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        background: rgba(7, 11, 20, 0.99);
+        background: var(--menu-bg);
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         width: 100%;
@@ -1170,13 +1317,12 @@ footer {
     .lang-switcher {
         gap: 2px;
         padding: 2px;
-        margin-right: 6px;
+        margin: 0;
         border-radius: 16px;
     }
 
     html[dir="rtl"] .lang-switcher {
-        margin-right: 0;
-        margin-left: 6px;
+        margin: 0;
     }
 
     .lang-btn {
@@ -1256,7 +1402,7 @@ section:not(.hero):not(.experience) {
 .lang-switcher {
     display: flex;
     gap: 2px;
-    background: rgba(100, 255, 218, 0.05);
+    background: var(--accent-dim);
     border-radius: 20px;
     padding: 3px;
     border: 1px solid var(--border);
@@ -1321,29 +1467,209 @@ html[dir="rtl"] .education-item {
 /* 🔧 مهم: در RTL هم گواهی‌ها از راست به چپ حرکت می‌کنند (یکسان با همه زبان‌ها) */
 /* هیچ animation-direction: reverse اضافه نمی‌کنیم */
 
+/* ===== Nav Actions (lang + theme + menu) ===== */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2002;
+}
+
+/* ===== Theme Toggle (dark ⇄ light) ===== */
+.theme-toggle {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--border-hover);
+    box-shadow: 0 0 0 0 transparent;
+    transition: transform var(--transition), background var(--transition),
+        border-color var(--transition), box-shadow var(--transition), color var(--transition);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px) scale(1.05);
+    border-color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.2);
+    box-shadow: 0 6px 18px var(--accent-dim);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.theme-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 19px;
+    height: 19px;
+    margin: -9.5px 0 0 -9.5px;
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+/* Dark theme → sun icon (action: switch to light) */
+.theme-icon.icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.theme-icon.icon-moon {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.4);
+}
+
+/* Light theme → moon icon (action: switch to dark) */
+html[data-theme="light"] .theme-icon.icon-sun {
+    opacity: 0;
+    transform: rotate(70deg) scale(0.4);
+}
+
+html[data-theme="light"] .theme-icon.icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* ===== Cross-fade of colors while switching theme ===== */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition-property: background-color, border-color, color, box-shadow, fill, stroke, opacity !important;
+    transition-duration: 0.45s !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+}
+
+/* آیکون دکمه‌ی تم در همین لحظه باید بتواند بچرخد */
+html.theme-switching .theme-icon {
+    transition-property: transform, opacity !important;
+}
+
+/* ===== Theme-aware fine tuning ===== */
+::selection {
+    background: rgba(var(--accent-rgb), 0.25);
+    color: var(--text-primary);
+}
+
+html[data-theme="light"] .noise-overlay {
+    opacity: var(--noise-opacity);
+}
+
+html[data-theme="light"] .timeline-marker {
+    border-color: var(--bg-secondary);
+    box-shadow: 0 0 0 3px var(--accent), 0 0 18px var(--accent-glow);
+}
+
+html[data-theme="light"] .timeline-content,
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .certificate-card,
+html[data-theme="light"] .contact-item {
+    border-color: var(--border);
+}
+
+html[data-theme="light"] .timeline-content:hover,
+html[data-theme="light"] .project-card:hover,
+html[data-theme="light"] .certificate-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+}
+
+html[data-theme="light"] .btn-secondary:hover {
+    box-shadow: 0 8px 26px rgba(11, 18, 32, 0.1);
+}
+
+html[data-theme="light"] .education-item {
+    background: var(--bg-card);
+    box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="light"] .control-btn {
+    color: var(--accent);
+    background: var(--bg-card);
+}
+
+html[data-theme="light"] .section-title::after {
+    box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.25);
+}
+
+/* در تم روشن، «ستاره‌ها» به‌جای نقطه‌های پررنگ، غبار آبی محو می‌شوند */
+html[data-theme="light"] .star {
+    background: rgba(var(--accent-rgb), 0.42);
+}
+
+html[data-theme="light"] .star.large {
+    background: rgba(var(--accent-rgb), 0.55);
+    box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.3);
+}
+
+html[data-theme="light"] .tag {
+    background: rgba(var(--accent-rgb), 0.1);
+    border-color: rgba(var(--accent-rgb), 0.18);
+}
+
+html[data-theme="light"] .company-badge {
+    border-color: rgba(var(--accent-rgb), 0.22);
+}
+
+/* Canvas/WebGL backdrops sit on themed surfaces — keep them from washing out */
+html[data-theme="light"] .lightfall-canvas {
+    opacity: 0.85;
+}
+
+html[data-theme="light"] .cursor-grid-canvas {
+    opacity: 0.55;
+}
+
 @media (max-width: 768px) {
-    .lang-switcher {
-        position: fixed;
-        top: 8px;
-        right: 60px;
-        z-index: 2002;
+    .nav-actions {
+        gap: 7px;
     }
 
-    html[dir="rtl"] .lang-switcher {
-        right: auto;
-        left: 60px;
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+    }
+
+    .theme-icon {
+        width: 17px;
+        height: 17px;
+        margin: -8.5px 0 0 -8.5px;
     }
 }
 
 @media (max-width: 480px) {
-    .lang-switcher {
-        top: 6px;
-        right: 52px;
+    .nav-actions {
+        gap: 6px;
     }
 
-    html[dir="rtl"] .lang-switcher {
-        right: auto;
-        left: 52px;
+    .theme-toggle {
+        width: 32px;
+        height: 32px;
+        border-width: 1px;
+    }
+
+    .theme-icon {
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
     }
 }
 
@@ -1388,7 +1714,7 @@ html[dir="rtl"] .education-item {
     height: 100%;
     background: linear-gradient(90deg,
             transparent 0%,
-            rgba(100, 255, 218, 0.15) 50%,
+            rgba(var(--accent-rgb), 0.15) 50%,
             transparent 100%);
     transition: left 0.6s ease;
 }
@@ -1445,7 +1771,7 @@ html[dir="rtl"] .hero h1 .hover-text {
     width: 3px;
     height: 3px;
     opacity: 0.9;
-    box-shadow: 0 0 6px #64ffda;
+    box-shadow: 0 0 6px var(--accent);
 }
 
 @keyframes twinkle {
@@ -1510,7 +1836,7 @@ html[dir="rtl"] .hero h1 .hover-text {
 
 .education-item:hover {
     box-shadow: var(--shadow-md), var(--shadow-accent);
-    border-left-color: #7affde;
+    border-left-color: var(--accent-strong);
 }
 
 .education-item p {
@@ -1544,7 +1870,7 @@ html[dir="rtl"] .hero h1 .hover-text {
     height: 100%;
     background: linear-gradient(90deg,
             transparent 0%,
-            rgba(100, 255, 218, 0.15) 50%,
+            rgba(var(--accent-rgb), 0.15) 50%,
             transparent 100%);
     transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 0;
@@ -1649,33 +1975,33 @@ footer p {
 }
 
 .tag:hover {
-    background: rgba(100, 255, 218, 0.2);
+    background: rgba(var(--accent-rgb), 0.2);
     box-shadow: 0 0 10px var(--accent-dim);
 }
 
 .company-badge:hover {
-    background: rgba(100, 255, 218, 0.2);
+    background: rgba(var(--accent-rgb), 0.2);
     transform: translateX(4px);
     box-shadow: 0 0 16px var(--accent-dim);
 }
 
 .company-badge.royal:hover {
-    background: rgba(255, 107, 107, 0.2);
-    box-shadow: 0 0 16px rgba(255, 107, 107, 0.2);
+    background: var(--badge-royal-border);
+    box-shadow: 0 0 16px var(--badge-royal-border);
 }
 
 .company-badge.instructor:hover {
-    background: rgba(255, 193, 7, 0.2);
-    box-shadow: 0 0 16px rgba(255, 193, 7, 0.2);
+    background: var(--badge-instructor-border);
+    box-shadow: 0 0 16px var(--badge-instructor-border);
 }
 
 .timeline-item:hover .timeline-marker {
     transform: translateX(-50%) scale(1.4);
-    box-shadow: 0 0 0 4px var(--accent), 0 0 40px rgba(100, 255, 218, 0.7);
+    box-shadow: 0 0 0 4px var(--accent), 0 0 40px rgba(var(--accent-rgb), 0.7);
 }
 
 .timeline-links .project-link:hover {
-    background: rgba(100, 255, 218, 0.15);
+    background: rgba(var(--accent-rgb), 0.15);
     transform: translateX(4px);
     border-color: var(--accent);
     box-shadow: 0 0 16px var(--accent-dim);
@@ -1786,7 +2112,7 @@ a {
 
 /* خوانایی بهتر متن روی افکت */
 #home .container {
-    text-shadow: 0 2px 12px rgba(7, 11, 20, 0.6);
+    text-shadow: var(--hero-text-shadow);
 }
 
 /* حالت موبایل - کاهش شدت برای عملکرد بهتر */
@@ -1819,7 +2145,7 @@ a {
     inset: 0;
     margin: auto;
     aspect-ratio: 1;
-    background: radial-gradient(circle, rgba(100, 255, 218, 0.08), transparent 85%);
+    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.08), transparent 85%);
     opacity: 0;
     transition: opacity 800ms cubic-bezier(0.5, 1, 0.89, 1);
     z-index: 0;
@@ -1859,7 +2185,7 @@ html[dir="rtl"] .education-item:hover {
 /* ===== موبایل: حالت فعال هنگام لمس ===== */
 @media (hover: none) and (pointer: coarse) {
     .education-item {
-        -webkit-tap-highlight-color: rgba(100, 255, 218, 0.2);
+        -webkit-tap-highlight-color: rgba(var(--accent-rgb), 0.2);
         touch-action: manipulation;
     }
 
@@ -1879,7 +2205,7 @@ html[dir="rtl"] .education-item:hover {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    background: #0c1222 !important;
+    background: var(--cert-bg) !important;
 }
 
 .ghost-fibers-canvas {
@@ -1892,6 +2218,7 @@ html[dir="rtl"] .education-item:hover {
     pointer-events: none;
     display: block;
     opacity: 0.6;
+    transition: opacity 0.45s ease;
 }
 
 #certificates>.container {
@@ -1902,18 +2229,6 @@ html[dir="rtl"] .education-item:hover {
 @media (prefers-reduced-motion: reduce) {
     .ghost-fibers-canvas {
         display: none !important;
-    }
-}
-
-@media (max-width: 768px) {
-    .ghost-fibers-canvas {
-        opacity: 0.4 !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .ghost-fibers-canvas {
-        opacity: 0.3 !important;
     }
 }
 

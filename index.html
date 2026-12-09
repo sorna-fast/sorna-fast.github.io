@@ -1,10 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#070b14">
     <title>Masoud Ghasemi</title>
+    <script>
+        /* تم را قبل از رندر شدن صفحه اعمال می‌کند تا هیچ پرش رنگی دیده نشود */
+        (function () {
+            try {
+                var stored = localStorage.getItem('site-theme');
+                var manual = false;
+                try { manual = sessionStorage.getItem('site-theme-manual') === '1'; } catch (e) { }
+                var forced = /[?&]theme=(light|dark)\b/.exec(window.location.search);
+                var theme;
+                if (manual && (stored === 'light' || stored === 'dark')) {
+                    theme = stored;
+                } else if (forced) {
+                    theme = forced[1];
+                } else {
+                    theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+                }
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#070b14');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <link rel="icon" href="./icon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
     <link id="persian-font" rel="stylesheet"
@@ -32,15 +58,33 @@
             <li><a href="#about" data-i18n="nav.about">About</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
-        <div class="lang-switcher" id="langSwitcher">
-            <button class="lang-btn active" data-lang="en" title="English">EN</button>
-            <button class="lang-btn" data-lang="de" title="Deutsch">DE</button>
-            <button class="lang-btn" data-lang="fa" title="فارسی">فا</button>
-        </div>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="nav-actions">
+            <div class="lang-switcher" id="langSwitcher">
+                <button class="lang-btn active" data-lang="en" title="English">EN</button>
+                <button class="lang-btn" data-lang="de" title="Deutsch">DE</button>
+                <button class="lang-btn" data-lang="fa" title="فارسی">فا</button>
+            </div>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
+                aria-pressed="false" title="Switch to light theme">
+                <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                    focusable="false">
+                    <circle cx="12" cy="12" r="4.1"></circle>
+                    <path
+                        d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5">
+                    </path>
+                </svg>
+                <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                    focusable="false">
+                    <path d="M20.3 14.9A8.6 8.6 0 0 1 9.1 3.7 8.6 8.6 0 1 0 20.3 14.9Z"></path>
+                </svg>
+            </button>
+            <div class="hamburger" role="button" tabindex="0" aria-label="Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
     </nav>
 

@@ -85,7 +85,7 @@ const HAS_HOVER = window.matchMedia('(hover: hover) and (pointer: fine)').matche
         .noise-overlay {
             position: fixed; inset: 0;
             pointer-events: none; z-index: 9998;
-            opacity: 0.025;
+            opacity: var(--noise-opacity, 0.025);
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
             background-repeat: repeat;
             background-size: 256px 256px;
@@ -448,6 +448,7 @@ const translations = {
             skills: ['Python', 'Django', 'FastAPI', 'Ajax', 'TensorFlow/Keras', 'Scikit-Learn', 'SQL/SQLAlchemy', 'MongoDB', 'Pandas', 'NumPy', 'Data Analysis', 'Git', 'Docker']
         },
         contact: { title: 'Contact', email: 'Email', phone: 'Phone' },
+        theme: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
         footer: { text: '© 2025 Masoud Ghasemi (sorna-fast).' }
     },
     fa: {
@@ -499,6 +500,7 @@ const translations = {
             skills: ['Python', 'Django', 'FastAPI', 'Ajax', 'TensorFlow/Keras', 'Scikit-Learn', 'SQL/SQLAlchemy', 'MongoDB', 'Pandas', 'NumPy', 'Data Analysis', 'Git', 'Docker']
         },
         contact: { title: 'تماس', email: 'ایمیل', phone: 'تلفن' },
+        theme: { toLight: 'تغییر به تم روشن', toDark: 'تغییر به تم تاریک' },
         footer: { text: '© ۲۰۲۵ مسعود قاسمی (sorna-fast).' }
     },
     de: {
@@ -550,6 +552,7 @@ const translations = {
             skills: ['Python', 'Django', 'FastAPI', 'Ajax', 'TensorFlow/Keras', 'Scikit-Learn', 'SQL/SQLAlchemy', 'MongoDB', 'Pandas', 'NumPy', 'Datenanalyse', 'Git', 'Docker']
         },
         contact: { title: 'Kontakt', email: 'E-Mail', phone: 'Telefon' },
+        theme: { toLight: 'Zum hellen Design wechseln', toDark: 'Zum dunklen Design wechseln' },
         footer: { text: '© 2025 Masoud Ghasemi (sorna-fast).' }
     }
 };
@@ -604,6 +607,9 @@ function applyLanguage(lang) {
         btn.classList.toggle('active', btn.dataset.lang === lang);
     });
 
+    // 🔧 برچسب دکمه‌ی تم هم باید با زبان هم‌خوان شود
+    syncThemeToggleLabels();
+
     // 🔧 به‌روزرسانی data-text برای hero subtitle
     const heroP = document.querySelector('.hero p[data-i18n="hero.subtitle"]');
     if (heroP) {
@@ -643,7 +649,132 @@ function initLanguageSwitcher() {
     applyLanguage(currentLang);
 }
 
+// ===== Theme System — Dark (شب) / Light (روز) =====
+const THEME_STORAGE_KEY = 'site-theme';
+const THEME_META_COLOR = { dark: '#070b14', light: '#ffffff' };
+const THEME_TRANSITION_MS = 460;
+
+/** تم فعلی سایت: 'dark' یا 'light' */
+function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+/** خواندن یک متغیر CSS از :root (برای هم‌رنگ کردن افکت‌های Canvas/WebGL با تم) */
+function readThemeToken(name, fallback) {
+    try {
+        const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return value || fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+
+function readThemeAccent(fallback = '#64ffda') {
+    return readThemeToken('--accent', fallback);
+}
+
+function updateThemeColorMeta(theme) {
+    const color = THEME_META_COLOR[theme] || THEME_META_COLOR.dark;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+        meta.setAttribute('content', color);
+    });
+}
+
+function syncThemeToggleLabels() {
+    const theme = getTheme();
+    const key = theme === 'light' ? 'theme.toDark' : 'theme.toLight';
+    let label;
+    try {
+        label = getTranslation(key);
+        if (!label || label === key) throw new Error('missing translation');
+    } catch (e) {
+        label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+    }
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+        btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+    });
+}
+
+let themeTransitionTimer = null;
+
+/** پارامتر ?theme= فقط برای پیش‌نمایش/اشتراک است؛ با انتخاب دستی کاربر حذف می‌شود */
+function stripThemeParamFromUrl() {
+    try {
+        const url = new URL(window.location.href);
+        if (!url.searchParams.has('theme')) return;
+        url.searchParams.delete('theme');
+        history.replaceState(history.state, '', url.href);
+    } catch (e) {
+        /* در برخی مرورگرها با file:// اجازه نمی‌دهد؛ بی‌خطر است */
+    }
+}
+
+/** رنگ‌ها را نرم عوض می‌کند (بدون آسیب به کاربرانی که انیمیشن کمتر می‌خواهند) */
+function withThemeTransition(update) {
+    const root = document.documentElement;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        update();
+        return;
+    }
+    root.classList.add('theme-switching');
+    update();
+    clearTimeout(themeTransitionTimer);
+    themeTransitionTimer = setTimeout(() => {
+        root.classList.remove('theme-switching');
+    }, THEME_TRANSITION_MS);
+}
+
+function applyTheme(theme, options = {}) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    const persist = options.persist !== false;
+    const animate = options.animate === true;
+
+    const update = () => {
+        document.documentElement.setAttribute('data-theme', next);
+        if (persist) {
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, next);
+            } catch (e) {
+                /* حالت خصوصی مرورگر */
+            }
+            try {
+                sessionStorage.setItem('site-theme-manual', '1');
+            } catch (e) {
+                /* حالت خصوصی مرورگر */
+            }
+            stripThemeParamFromUrl();
+        }
+        updateThemeColorMeta(next);
+        syncThemeToggleLabels();
+        document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
+    };
+
+    if (animate) withThemeTransition(update);
+    else update();
+}
+
+function toggleTheme() {
+    applyTheme(getTheme() === 'light' ? 'dark' : 'light', { persist: true, animate: true });
+}
+
+function initTheme() {
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+        toggle.addEventListener('click', toggleTheme);
+    }
+    updateThemeColorMeta(getTheme());
+    syncThemeToggleLabels();
+}
+
 // ===== Certificate Slider =====
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
 class CertificateSlider {
     constructor() {
         this.slider = document.getElementById('certSlider');
@@ -747,21 +878,36 @@ class CertificateSlider {
         this.render();
     }
     render() {
+        this.slider.classList.remove('slider-message-wrap');
         if (this.errorMessage) {
-            this.slider.innerHTML = `<div style="text-align:center;padding:40px;color:var(--accent);background:rgba(100,255,218,0.05);border-radius:10px;"><h3>${getTranslation('certificates.error')}</h3><p>${this.errorMessage}</p></div>`;
+            this.showMessage(
+                `<h3>${getTranslation('certificates.error')}</h3><p>${escapeHtml(this.errorMessage)}</p>`,
+                'error'
+            );
             return;
         }
         if (!this.filteredCertificates.length) {
-            this.slider.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-secondary);"><h3>${getTranslation('certificates.notFound')}</h3><p>${getTranslation('certificates.tryAll')}</p></div>`;
+            this.showMessage(
+                `<h3>${getTranslation('certificates.notFound')}</h3><p>${getTranslation('certificates.tryAll')}</p>`,
+                'info'
+            );
             return;
         }
         this.speed = Math.max(35, this.filteredCertificates.length * 4);
         const html = this.filteredCertificates.map(c => {
-            const preview = c.downloadUrl ? `<img src="${c.downloadUrl}" alt="${c.name}" loading="lazy" decoding="async">` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;"><span style="font-size:1.5rem;color:var(--accent);">📄</span><span style="font-size:0.75rem;color:var(--text-muted);">PDF</span></div>`;
-            return `<div class="certificate-card" onclick="window.open('${c.url}','_blank')"><div class="cert-preview">${preview}</div><span class="org-tag">${c.org.toUpperCase()}</span><h4>${c.name}</h4><span class="cert-type">${c.type.toUpperCase()}</span></div>`;
+            const name = escapeHtml(c.name);
+            const org = escapeHtml(c.org.toUpperCase());
+            const preview = c.downloadUrl ? `<img src="${c.downloadUrl}" alt="${name}" loading="lazy" decoding="async">` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;"><span style="font-size:1.5rem;color:var(--accent);">📄</span><span style="font-size:0.75rem;color:var(--text-muted);">PDF</span></div>`;
+            return `<div class="certificate-card" onclick="window.open('${c.url}','_blank')"><div class="cert-preview">${preview}</div><span class="org-tag">${org}</span><h4>${name}</h4><span class="cert-type">${c.type.toUpperCase()}</span></div>`;
         }).join('');
         this.slider.innerHTML = html + html;
         this.updateAnimation();
+    }
+    showMessage(html, variant = 'info') {
+        // پیام خطا/خالی بودن: یک بلوکِ تم‌پذیر، بدون انیمیشن اسلایدر
+        this.slider.classList.add('slider-message-wrap');
+        this.slider.style.animation = 'none';
+        this.slider.innerHTML = `<div class="slider-message ${variant}">${html}</div>`;
     }
     updateAnimation() {
         this.slider.style.animation = `slideRTL ${this.speed}s linear infinite`;
@@ -796,16 +942,40 @@ function unlockBody() {
     requestAnimationFrame(() => { html.style.scrollBehavior = prevBehavior; });
 }
 
-function openMenu() { lockBody(); navLinks.classList.add('active'); hamburger.classList.add('active'); }
-function closeMenu() { navLinks.classList.remove('active'); hamburger.classList.remove('active'); unlockBody(); }
+function openMenu() {
+    lockBody();
+    navLinks.classList.add('active');
+    hamburger.classList.add('active');
+    hamburger.setAttribute('aria-expanded', 'true');
+}
+
+function closeMenu() {
+    navLinks.classList.remove('active');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    unlockBody();
+}
 
 hamburger.addEventListener('click', () => {
     if (navLinks.classList.contains('active')) closeMenu();
     else openMenu();
 });
 
+// دسترسی با کیبورد برای دکمه‌ی منوی موبایل
+hamburger.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        hamburger.click();
+    }
+});
+
 document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => closeMenu());
+});
+
+// بستن منو با کلید Escape
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('active')) closeMenu();
 });
 
 window.addEventListener('scroll', () => {
@@ -862,12 +1032,20 @@ function populateContent() {
     const ctx = canvas.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.25 : 2);
 
+    // رنگ و شدت شبکه بر اساس تم فعلی (روشن/تاریک)
+    const CURSOR_GRID_PRESETS = {
+        dark: { color: '#64ffda', maxOpacity: 0.5, gridOpacity: 0.04, fillOpacity: 0.03 },
+        light: { color: '#1d4ed8', maxOpacity: 0.34, gridOpacity: 0.05, fillOpacity: 0.02 }
+    };
+    const cursorGridPreset = () => CURSOR_GRID_PRESETS[getTheme()] || CURSOR_GRID_PRESETS.dark;
+    const initialCursorPreset = cursorGridPreset();
+
     const CONFIG = {
-        cellSize: IS_MOBILE ? 100 : 70, color: '#64ffda',
+        cellSize: IS_MOBILE ? 100 : 70, color: initialCursorPreset.color,
         radius: 180, falloff: 'smooth',
         holdTime: 400, fadeDuration: 800,
-        lineWidth: 1.2, maxOpacity: 0.5,
-        fillOpacity: 0.03, gridOpacity: 0.04,
+        lineWidth: 1.2, maxOpacity: initialCursorPreset.maxOpacity,
+        fillOpacity: initialCursorPreset.fillOpacity, gridOpacity: initialCursorPreset.gridOpacity,
         cellRadius: 0, clickPulse: true, pulseSpeed: 600
     };
 
@@ -1046,9 +1224,22 @@ function populateContent() {
     experienceSection.addEventListener('pointermove', onPointerMove);
     experienceSection.addEventListener('pointerdown', onPointerDown);
 
+    // هم‌رنگ شدن شبکه با تم جدید
+    const onThemeChange = () => {
+        const preset = cursorGridPreset();
+        CONFIG.color = preset.color;
+        CONFIG.maxOpacity = preset.maxOpacity;
+        CONFIG.gridOpacity = preset.gridOpacity;
+        CONFIG.fillOpacity = preset.fillOpacity;
+        rebuild();
+        wake();
+    };
+    document.addEventListener('themechange', onThemeChange);
+
     window.addEventListener('unload', () => {
         cancelAnimationFrame(raf);
         ro.disconnect();
+        document.removeEventListener('themechange', onThemeChange);
         experienceSection.removeEventListener('pointermove', onPointerMove);
         experienceSection.removeEventListener('pointerdown', onPointerDown);
     });
@@ -1057,7 +1248,7 @@ function populateContent() {
 // ===== ClickSpark =====
 (function initClickSpark() {
     const CONFIG = {
-        sparkColor: '#64ffda', sparkSize: 12,
+        sparkColor: readThemeAccent(getTheme() === 'light' ? '#1d4ed8' : '#64ffda'), sparkSize: 12,
         sparkRadius: 25, sparkCount: 10,
         duration: 500, lineWidth: 2, easing: 'ease-out'
     };
@@ -1138,6 +1329,8 @@ function populateContent() {
     const handleClick = (e) => {
         const x = e.clientX; const y = e.clientY;
         const now = performance.now();
+        // رنگ جرقه‌ها با تم فعلی سایت هم‌خوان می‌شود
+        CONFIG.sparkColor = readThemeAccent(getTheme() === 'light' ? '#1d4ed8' : '#64ffda');
         const newSparks = Array.from({ length: CONFIG.sparkCount }, (_, i) => ({
             x, y, angle: (2 * Math.PI * i) / CONFIG.sparkCount, startTime: now
         }));
@@ -1160,14 +1353,24 @@ function populateContent() {
     if (!educationItem) return;
 
     // تنظیمات - مچ با رنگ‌های سایت
-    const CONFIG = {
-        gap: IS_MOBILE ? 10 : 6,
-        speed: 25,
-        colors: [
+    const PIXEL_COLORS = {
+        dark: [
             '#e6f1ff', '#e6f1ff', '#e6f1ff', '#e6f1ff', '#e6f1ff', '#e6f1ff',  // ۶۰٪ - رنگ اصلی
             '#94a3b8', '#94a3b8',  // ۲۰٪ - خاکستری متوسط
             '#64748b', '#64748b'   // ۲۰٪ - خاکستری تیره
         ],
+        light: [
+            '#1d4ed8', '#1d4ed8', '#1d4ed8', '#1d4ed8', '#1d4ed8', '#1d4ed8',  // ۶۰٪ - آبی پررنگ
+            '#3b82f6', '#3b82f6',  // ۲۰٪ - آبی متوسط
+            '#0b1220', '#0b1220'   // ۲۰٪ - مشکی
+        ]
+    };
+    const pixelColors = () => PIXEL_COLORS[getTheme()] || PIXEL_COLORS.dark;
+
+    const CONFIG = {
+        gap: IS_MOBILE ? 10 : 6,
+        speed: 25,
+        colors: pixelColors(),
         reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
     };
 
@@ -1366,10 +1569,18 @@ function populateContent() {
     });
     observer.observe(educationItem);
 
+    // رنگ پیکسل‌ها با تم عوض می‌شود
+    const onThemeChange = () => {
+        CONFIG.colors = pixelColors();
+        initPixels();
+    };
+    document.addEventListener('themechange', onThemeChange);
+
     // Cleanup
     window.addEventListener('unload', () => {
         observer.disconnect();
         cancelAnimationFrame(animationId);
+        document.removeEventListener('themechange', onThemeChange);
     });
 })();
 
@@ -1382,11 +1593,36 @@ function initGhostFibers() {
     // بهینه‌سازی برای موبایل
     const mobile = window.innerWidth <= 768;
 
+    // پالت هر تم: تاریک = الیاف سبز-آبی روی شب، روشن = الیاف آبی محو روی سفید
+    const THEME_PALETTES = {
+        dark: {
+            lineColor: '#0d2b26',
+            glowColor: '#1a6b5f',
+            backgroundColor: '#0c1222',
+            tintColor: '#8ab4f8',
+            brightness: mobile ? 1.5 : 2,
+            blueBoost: 1.1,
+            glowIntensity: mobile ? 1.2 : 1.6,
+            lightMode: 0,
+            lightStrength: 0,
+            canvasOpacity: mobile ? 0.4 : 0.6
+        },
+        light: {
+            lineColor: '#dfe9fb',
+            glowColor: '#b9d1f7',
+            backgroundColor: '#f4f7fd',
+            tintColor: '#a8c6f5',
+            brightness: mobile ? 0.5 : 0.55,
+            blueBoost: 1,
+            glowIntensity: mobile ? 1 : 1.2,
+            lightMode: 1,
+            lightStrength: mobile ? 0.5 : 0.6,
+            canvasOpacity: mobile ? 0.85 : 1
+        }
+    };
+    const themePalette = () => THEME_PALETTES[getTheme()] || THEME_PALETTES.dark;
+
     const CONFIG = {
-        // رنگ‌ها مچ با سایت (سبز-آبی)
-        lineColor: '#0d2b26',       // سبز تیره
-        glowColor: '#1a6b5f',       // سبز آبی درخشان
-        backgroundColor: '#0c1222', // پس‌زمینه تیره سایت
         speed: mobile ? 0.15 : 0.2,
         scale: mobile ? 2.5 : 2,
         rotation: 0,
@@ -1403,9 +1639,6 @@ function initGhostFibers() {
         lineSpacing: mobile ? 1.5 : 2,
         lineSharpness: mobile ? 12 : 16,
         glowFalloff: mobile ? 8 : 10,
-        glowIntensity: mobile ? 1.2 : 1.6,
-        brightness: mobile ? 1.5 : 2,
-        blueBoost: 1.1,
         vignette: mobile ? 0.9 : 0.8,
         grain: mobile ? 0.02 : 0.04,
         fps: mobile ? 30 : 60
@@ -1455,6 +1688,9 @@ function initGhostFibers() {
         uniform vec3 uLineColor;
         uniform vec3 uGlowColor;
         uniform vec3 uBgColor;
+        uniform vec3 uTintColor;
+        uniform float uLightMode;
+        uniform float uLightStrength;
 
         out vec4 fragColor;
 
@@ -1528,10 +1764,17 @@ function initGhostFibers() {
 
             float vignette = 1.0 - smoothstep(0.35, 1.45, length(uv));
             color *= mix(1.0 - uVignette, 1.0, vignette);
-            color = 1.0 - exp(-color * uBrightness);
-            color.b *= uBlueBoost;
 
-            vec3 outputColor = backdrop + color;
+            // تم تاریک: نور افزوده روی پس‌زمینه‌ی شب (همان فرمول قبلی)
+            vec3 tone = 1.0 - exp(-color * uBrightness);
+            tone.b *= uBlueBoost;
+            vec3 darkOutput = backdrop + tone;
+
+            // تم روشن: الیاف به‌صورت پوشش آبی محو روی پس‌زمینه‌ی سفید
+            float lightAmount = 1.0 - exp(-length(color) * uLightStrength);
+            vec3 lightOutput = mix(backdrop, uTintColor, clamp(lightAmount, 0.0, 1.0));
+
+            vec3 outputColor = mix(darkOutput, lightOutput, uLightMode);
 
             float noise = (layeredGrain(gl_FragCoord.xy) - 0.5) * uGrain;
             outputColor = clamp(outputColor + noise, 0.0, 1.0);
@@ -1648,12 +1891,26 @@ function initGhostFibers() {
         uGrain: gl.getUniformLocation(program, 'uGrain'),
         uLineColor: gl.getUniformLocation(program, 'uLineColor'),
         uGlowColor: gl.getUniformLocation(program, 'uGlowColor'),
-        uBgColor: gl.getUniformLocation(program, 'uBgColor')
+        uBgColor: gl.getUniformLocation(program, 'uBgColor'),
+        uTintColor: gl.getUniformLocation(program, 'uTintColor'),
+        uLightMode: gl.getUniformLocation(program, 'uLightMode'),
+        uLightStrength: gl.getUniformLocation(program, 'uLightStrength')
     };
 
-    const lineRgb = hexToRgb(CONFIG.lineColor);
-    const glowRgb = hexToRgb(CONFIG.glowColor);
-    const bgRgb = hexToRgb(CONFIG.backgroundColor);
+    // رنگ‌ها بر اساس تم (روشن / تاریک) تنظیم می‌شوند
+    const applyThemePalette = () => {
+        const palette = themePalette();
+        gl.uniform3fv(u.uLineColor, hexToRgb(palette.lineColor));
+        gl.uniform3fv(u.uGlowColor, hexToRgb(palette.glowColor));
+        gl.uniform3fv(u.uBgColor, hexToRgb(palette.backgroundColor));
+        gl.uniform3fv(u.uTintColor, hexToRgb(palette.tintColor));
+        gl.uniform1f(u.uBrightness, palette.brightness);
+        gl.uniform1f(u.uBlueBoost, palette.blueBoost);
+        gl.uniform1f(u.uGlowIntensity, palette.glowIntensity);
+        gl.uniform1f(u.uLightMode, palette.lightMode);
+        gl.uniform1f(u.uLightStrength, palette.lightStrength);
+        canvas.style.opacity = String(palette.canvasOpacity);
+    };
 
     // Set static uniforms
     const setStaticUniforms = () => {
@@ -1673,14 +1930,9 @@ function initGhostFibers() {
         gl.uniform1f(u.uLineSpacing, CONFIG.lineSpacing);
         gl.uniform1f(u.uLineSharpness, CONFIG.lineSharpness);
         gl.uniform1f(u.uGlowFalloff, CONFIG.glowFalloff);
-        gl.uniform1f(u.uGlowIntensity, CONFIG.glowIntensity);
-        gl.uniform1f(u.uBrightness, CONFIG.brightness);
-        gl.uniform1f(u.uBlueBoost, CONFIG.blueBoost);
         gl.uniform1f(u.uVignette, CONFIG.vignette);
         gl.uniform1f(u.uGrain, CONFIG.grain);
-        gl.uniform3fv(u.uLineColor, lineRgb);
-        gl.uniform3fv(u.uGlowColor, glowRgb);
-        gl.uniform3fv(u.uBgColor, bgRgb);
+        applyThemePalette();
     };
 
     const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 0.5), IS_MOBILE ? 1 : 2);
@@ -1706,6 +1958,14 @@ function initGhostFibers() {
         resize();
     });
     resizeObserver.observe(certSection);
+
+    // تغییر تم → پالت شیدر عوض می‌شود و یک فریم تازه رسم می‌شود
+    const onThemeChange = () => {
+        setStaticUniforms();
+        gl.uniform2fv(u.uResolution, [canvas.width, canvas.height]);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    document.addEventListener('themechange', onThemeChange);
 
     // Render loop
     let frameId = null;
@@ -1788,12 +2048,14 @@ function initGhostFibers() {
         stop();
         resizeObserver.disconnect();
         intersectionObserver.disconnect();
+        document.removeEventListener('themechange', onThemeChange);
         document.removeEventListener('visibilitychange', handleVisibility);
         reducedMotion.removeEventListener('change', handleReducedMotion);
     });
 }
 // ===== Init =====
 document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
     populateContent();
     generateStars();
     initTilt();
@@ -1811,8 +2073,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // تنظیمات - مچ با رنگ‌های سایت (بدون موس)
     const CONFIG = {
-        colors: ['#64ffda', '#48c9b0', '#38b2a0', '#64ffda', '#48c9b0', '#38b2a0', '#64ffda', '#e6f1ff'],
-        backgroundColor: '#0a192f',
         speed: 0.5,
         streakCount: 3,
         streakWidth: 1,
@@ -1820,10 +2080,31 @@ document.addEventListener('DOMContentLoaded', () => {
         glow: 1,
         density: 0.6,
         twinkle: 1,
-        zoom: 3,
-        backgroundGlow: 0.5,
-        opacity: 0.55
+        zoom: 3
     };
+
+    // پالت هر تم: تاریک = رگه‌های فیروزه‌ای درخشان، روشن = رگه‌های آبی عمیق روی سفید
+    const THEME_PALETTES = {
+        dark: {
+            colors: ['#64ffda', '#48c9b0', '#38b2a0', '#64ffda', '#48c9b0', '#38b2a0', '#64ffda', '#e6f1ff'],
+            backgroundColor: '#0a192f',
+            backgroundGlow: 0.5,
+            opacity: 0.55,
+            lightMode: 0,
+            lightStrength: 0.55,
+            tint: '#1e3a8a'
+        },
+        light: {
+            colors: ['#1d4ed8', '#1e40af', '#2563eb', '#0b1220', '#3b82f6', '#1d4ed8', '#1e3a8a', '#2563eb'],
+            backgroundColor: '#eef3ff',
+            backgroundGlow: 0,
+            opacity: 0.62,
+            lightMode: 1,
+            lightStrength: 0.62,
+            tint: '#1e3a8a'
+        }
+    };
+    const themePalette = () => THEME_PALETTES[getTheme()] || THEME_PALETTES.dark;
 
     const MAX_COLORS = 8;
 
@@ -1881,6 +2162,9 @@ document.addEventListener('DOMContentLoaded', () => {
         uniform float uZoom;
         uniform float uBgGlow;
         uniform float uOpacity;
+        uniform float uLightMode;
+        uniform float uLightStrength;
+        uniform vec3  uTintColor;
 
         varying vec2 vUv;
 
@@ -1957,7 +2241,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             vec3 colr = sqrt(tanhv(max(O.rgb * uGlow - vec3(0.04, 0.08, 0.02), 0.0)));
-            o = vec4(colr, uOpacity);
+
+            // تم روشن: همان رگه‌ها به‌صورت آبی عمیق روی پس‌زمینه‌ی سفید
+            float lightAmount = clamp(dot(colr, vec3(0.3333)) * uLightStrength, 0.0, 1.0);
+            vec3 lightOutput = mix(vec3(1.0), uTintColor, lightAmount);
+            vec3 finalColor = mix(colr, lightOutput, uLightMode);
+
+            o = vec4(finalColor, uOpacity);
         }
 
         void main() {
@@ -2062,7 +2352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, 0, 0);
 
     // Uniform locations (بدون موس)
-    const { arr, count } = prepColors(CONFIG.colors);
+    let { arr, count } = prepColors(themePalette().colors);
     const uniforms = {
         iResolution: gl.getUniformLocation(program, 'iResolution'),
         iTime: gl.getUniformLocation(program, 'iTime'),
@@ -2076,7 +2366,10 @@ document.addEventListener('DOMContentLoaded', () => {
         uTwinkle: gl.getUniformLocation(program, 'uTwinkle'),
         uZoom: gl.getUniformLocation(program, 'uZoom'),
         uBgGlow: gl.getUniformLocation(program, 'uBgGlow'),
-        uOpacity: gl.getUniformLocation(program, 'uOpacity')
+        uOpacity: gl.getUniformLocation(program, 'uOpacity'),
+        uLightMode: gl.getUniformLocation(program, 'uLightMode'),
+        uLightStrength: gl.getUniformLocation(program, 'uLightStrength'),
+        uTintColor: gl.getUniformLocation(program, 'uTintColor')
     };
 
     const colorLocs = [];
@@ -2087,11 +2380,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ست کردن uniforms ثابت (بدون هیچ موسی)
     const setStaticUniforms = () => {
+        const palette = themePalette();
+        ({ arr, count } = prepColors(palette.colors));
         for (let i = 0; i < MAX_COLORS; i++) {
             gl.uniform3fv(colorLocs[i], arr[i]);
         }
         gl.uniform1i(colorCountLoc, count);
-        gl.uniform3fv(uniforms.uBgColor, hexToRGB(CONFIG.backgroundColor));
+        gl.uniform3fv(uniforms.uBgColor, hexToRGB(palette.backgroundColor));
         gl.uniform1f(uniforms.uSpeed, CONFIG.speed);
         gl.uniform1i(uniforms.uStreakCount, Math.max(1, Math.min(16, Math.round(CONFIG.streakCount))));
         gl.uniform1f(uniforms.uStreakWidth, CONFIG.streakWidth);
@@ -2100,8 +2395,11 @@ document.addEventListener('DOMContentLoaded', () => {
         gl.uniform1f(uniforms.uDensity, CONFIG.density);
         gl.uniform1f(uniforms.uTwinkle, CONFIG.twinkle);
         gl.uniform1f(uniforms.uZoom, CONFIG.zoom);
-        gl.uniform1f(uniforms.uBgGlow, CONFIG.backgroundGlow);
-        gl.uniform1f(uniforms.uOpacity, CONFIG.opacity);
+        gl.uniform1f(uniforms.uBgGlow, palette.backgroundGlow);
+        gl.uniform1f(uniforms.uOpacity, palette.opacity);
+        gl.uniform1f(uniforms.uLightMode, palette.lightMode);
+        gl.uniform1f(uniforms.uLightStrength, palette.lightStrength);
+        gl.uniform3fv(uniforms.uTintColor, hexToRGB(palette.tint));
     };
 
     const dpr = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.25 : 2);
@@ -2149,6 +2447,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     observer.observe(heroSection);
 
+    // تغییر تم → پالت رگه‌ها عوض می‌شود و یک فریم تازه رسم می‌شود
+    const onThemeChange = () => {
+        setStaticUniforms();
+        gl.uniform3fv(uniforms.iResolution, [canvas.width, canvas.height, 1]);
+        gl.uniform1f(uniforms.iTime, performance.now() * 0.001);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+    document.addEventListener('themechange', onThemeChange);
+
     // Resize با throttle
     let resizeTimeout;
     window.addEventListener('resize', () => {
@@ -2160,5 +2467,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('unload', () => {
         stop();
         observer.disconnect();
+        document.removeEventListener('themechange', onThemeChange);
     });
 })();
