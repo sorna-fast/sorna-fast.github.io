@@ -412,7 +412,7 @@ const translations = {
         },
         experience: {
             title: 'Work Experience',
-            item1: { title: 'Django Backend Developer', company: 'Papurasan Company', date: '2025', desc: 'Developed a comprehensive workflow management system using Django, implementing automated processes that increased operational efficiency by 25%.', link: 'View Project: SornaFlow' },
+            item1: { title: 'Django Backend Developer', company: 'Payvar Elevator Company', date: '2025', desc: 'Developed a comprehensive workflow management system using Django, implementing automated processes that increased operational efficiency by 25%.', link: 'View Project: SornaFlow' },
             item2: { title: 'Django Backend Developer', company: 'Royal Clinic', date: '2025', desc: 'Designed and developed a complete online appointment booking system for a medical clinic with HIPAA-compliant data handling.', link: 'View Project: Royal Clinic' },
             item3: { title: 'AI Instructor', company: 'Perjestegan Institute', date: '2025', desc: 'Teaching AI and Python programming courses. Developed comprehensive curriculum covering ML fundamentals, neural networks, and practical implementations.', link: 'Sample Project: Real Estate Prediction' },
             item4: {
@@ -516,7 +516,7 @@ const translations = {
         },
         experience: {
             title: 'Berufserfahrung',
-            item1: { title: 'Django Backend-Entwickler', company: 'Papurasan Unternehmen', date: '2025', desc: 'Entwicklung eines umfassenden Workflow-Management-Systems mit Django, Implementierung automatisierter Prozesse, die die operative Effizienz um 25% steigerten.', link: 'Projekt ansehen: SornaFlow' },
+            item1: { title: 'Django Backend-Entwickler', company: 'Payvar Aufzug Unternehmen', date: '2025', desc: 'Entwicklung eines umfassenden Workflow-Management-Systems mit Django, Implementierung automatisierter Prozesse, die die operative Effizienz um 25% steigerten.', link: 'Projekt ansehen: SornaFlow' },
             item2: { title: 'Django Backend-Entwickler', company: 'Royal Clinic', date: '2025', desc: 'Entwurf und Entwicklung eines kompletten Online-Terminbuchungssystems für eine medizinische Klinik mit HIPAA-konformer Datenverarbeitung.', link: 'Projekt ansehen: Royal Clinic' },
             item3: { title: 'KI-Dozent', company: 'Perjestegan Institut', date: '2025', desc: 'Unterrichten von KI- und Python-Programmierkursen. Entwicklung umfassender Lehrpläne zu ML-Grundlagen, neuronalen Netzen und praktischen Implementierungen.', link: 'Beispielprojekt: Immobilienpreisvorhersage' },
             item4: {
