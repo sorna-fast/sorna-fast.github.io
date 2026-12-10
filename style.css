@@ -1541,7 +1541,14 @@ html[data-theme="light"] .theme-icon.icon-sun {
     opacity: 0;
     transform: rotate(70deg) scale(0.4);
 }
-
+html[data-theme="light"] .hero h1 {
+    text-shadow: 0 0 24px rgba(29, 78, 216, 0.45);
+}
+html[data-theme="light"] .hero h1 .actual-text,
+html[data-theme="light"] .hero h1 .hover-text {
+    -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.95);
+    paint-order: stroke fill;
+}
 html[data-theme="light"] .theme-icon.icon-moon {
     opacity: 1;
     transform: rotate(0deg) scale(1);
