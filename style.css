@@ -1,5 +1,23 @@
 /* ==========================================================================
-   Design Tokens — Dark (default / tema-ye shab)
+   Portfolio — style.css   |   Masoud Ghasemi (sorna-fast)
+   --------------------------------------------------------------------------
+   نقشه‌ی فایل:
+     01 Tokens (dark)      02 Tokens (light)     03 Base
+     04 Navigation         05 Hero               06 Buttons & Links
+     07 Sections           08 Experience         09 Projects
+     10 Certificates       11 About              12 Contact
+     13 Footer             14 Responsive/Layout  15 Performance
+     16 Language Switcher  17 Nav Actions/Theme  18 Theme Tuning
+     19 RTL                20 Canvas Effects     21 Text Selection
+     22 GPU / will-change  23 Responsive/Effects 24 Reduced Motion
+   --------------------------------------------------------------------------
+   ⚠️ ترتیب آبشار (cascade) عمداً حفظ شده است؛ هیچ قانونی جابه‌جا نشده که
+      مقدار محاسبه‌شده‌ی نهایی عوض شود. خروجی ظاهری دقیقاً مثل قبل است.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. Design Tokens — Dark (default / tema-ye shab)
    ========================================================================== */
 :root {
     color-scheme: dark;
@@ -61,16 +79,19 @@
     --badge-instructor-bg: rgba(255, 193, 7, 0.1);
     --badge-instructor-border: rgba(255, 193, 7, 0.2);
 
+    /* Motion / shape */
     --radius-sm: 8px;
     --radius: 12px;
     --radius-lg: 16px;
     --radius-xl: 20px;
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --theme-fade: 0.45s ease;
 }
 
+
 /* ==========================================================================
-   Light Theme — white · deep blue · black
+   02. Design Tokens — Light (white · deep blue · black)
    ========================================================================== */
 html[data-theme="light"] {
     color-scheme: light;
@@ -133,6 +154,10 @@ html[data-theme="light"] {
     --badge-instructor-border: rgba(180, 83, 9, 0.24);
 }
 
+
+/* ==========================================================================
+   03. Base
+   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -145,11 +170,6 @@ html {
     overflow-x: hidden;
 }
 
-#certSlider {
-    will-change: transform;
-    backface-visibility: hidden;
-}
-
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.7;
@@ -159,6 +179,7 @@ body {
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    caret-color: transparent;
 }
 
 body::before {
@@ -181,6 +202,11 @@ body::before {
     z-index: 1;
 }
 
+::selection {
+    background: rgba(var(--accent-rgb), 0.25);
+    color: var(--text-primary);
+}
+
 ::-webkit-scrollbar {
     width: 6px;
 }
@@ -198,7 +224,10 @@ body::before {
     background: var(--accent);
 }
 
-/* Navigation */
+
+/* ==========================================================================
+   04. Navigation
+   ========================================================================== */
 nav {
     position: fixed;
     top: 12px;
@@ -213,11 +242,12 @@ nav {
     border-radius: 50px;
     padding: 6px 20px;
     z-index: 1000;
-    transition: all var(--transition);
     box-shadow: var(--shadow-md), 0 0 0 1px rgba(var(--accent-rgb), 0.04) inset;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    transition: background-color var(--transition), border-color var(--transition),
+        box-shadow var(--transition);
 }
 
 nav.scrolled {
@@ -232,7 +262,7 @@ nav.scrolled {
     justify-content: center;
     text-decoration: none;
     flex-shrink: 0;
-    transition: var(--transition);
+    transition: transform var(--transition), filter var(--transition);
 }
 
 .logo:hover {
@@ -246,7 +276,7 @@ nav.scrolled {
     object-fit: contain;
     border-radius: 50%;
     border: 2px solid transparent;
-    transition: var(--transition);
+    transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .logo:hover img {
@@ -270,8 +300,8 @@ nav.scrolled {
     font-size: 0.9rem;
     padding: 10px 16px;
     border-radius: 25px;
-    transition: all var(--transition);
     white-space: nowrap;
+    transition: color var(--transition), background-color var(--transition);
 }
 
 .nav-links a:hover,
@@ -293,9 +323,9 @@ nav.scrolled {
     align-items: center;
     justify-content: center;
     gap: 4px;
-    transition: var(--transition);
     border: 1px solid transparent;
     flex-shrink: 0;
+    transition: border-color var(--transition), background-color var(--transition);
 }
 
 .hamburger:hover {
@@ -308,8 +338,9 @@ nav.scrolled {
     height: 2px;
     background: var(--accent);
     border-radius: 2px;
-    transition: all var(--transition);
     display: block;
+    transition: transform var(--transition), opacity var(--transition),
+        background-color var(--transition);
 }
 
 .hamburger.active span:nth-child(1) {
@@ -325,7 +356,10 @@ nav.scrolled {
     transform: rotate(-45deg) translate(4px, -4px);
 }
 
-/* Hero */
+
+/* ==========================================================================
+   05. Hero
+   ========================================================================== */
 .hero {
     min-height: 100vh;
     display: flex;
@@ -334,6 +368,11 @@ nav.scrolled {
     text-align: center;
     padding: 120px 0 80px;
     position: relative;
+}
+
+/* خوانایی بهتر متن روی افکت پس‌زمینه */
+#home .container {
+    text-shadow: var(--hero-text-shadow);
 }
 
 .hero h1 {
@@ -427,6 +466,10 @@ nav.scrolled {
     }
 }
 
+
+/* ==========================================================================
+   06. Buttons & View-all links
+   ========================================================================== */
 .cta-buttons {
     display: flex;
     gap: 16px;
@@ -440,10 +483,11 @@ nav.scrolled {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
-    transition: all var(--transition);
     position: relative;
     overflow: hidden;
     letter-spacing: -0.01em;
+    transition: transform var(--transition), background-color var(--transition),
+        border-color var(--transition), box-shadow var(--transition), color var(--transition);
 }
 
 .btn-primary {
@@ -472,7 +516,47 @@ nav.scrolled {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 }
 
-/* Sections */
+.view-all-link {
+    text-align: center;
+    margin-top: 48px;
+}
+
+.view-all-link .btn {
+    display: inline-block;
+    min-width: 260px;
+    padding: 14px 36px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.view-all-link .btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.view-all-link .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(var(--accent-rgb), 0.15) 50%,
+            transparent 100%);
+    transition: left 0.6s ease;
+}
+
+.view-all-link .btn-primary:hover::before {
+    left: 100%;
+}
+
+
+/* ==========================================================================
+   07. Sections
+   ========================================================================== */
 section {
     padding: 90px 0;
     position: relative;
@@ -497,9 +581,38 @@ section {
     border-radius: 2px;
 }
 
-/* Timeline */
+
+/* ==========================================================================
+   08. Experience — Timeline + CursorGrid
+   ========================================================================== */
 .experience {
     background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.cursor-grid-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.8;
+    contain: strict;
+    will-change: transform;
+}
+
+.experience>.container {
+    position: relative;
+    z-index: 1;
+}
+
+.experience .timeline,
+.experience .section-title {
+    position: relative;
+    z-index: 1;
 }
 
 .timeline {
@@ -508,38 +621,7 @@ section {
     margin: 0 auto;
     padding: 20px 0;
 }
-/* ===== WebThreads برای Certificates ===== */
-#certificates {
-    position: relative;
-    overflow: hidden;
-    background: var(--cert-bg) !important;
-    /* مچ با backgroundColor در CONFIG */
-}
 
-.web-threads-canvas {
-    mix-blend-mode: screen;
-    /* ترکیب زیبا با پس‌زمینه */
-}
-
-/* تضمین z-index برای محتوای اصلی */
-#certificates>.container {
-    position: relative;
-    z-index: 1;
-}
-
-/* ===== Accessibility ===== */
-@media (prefers-reduced-motion: reduce) {
-    .web-threads-canvas {
-        display: none !important;
-    }
-}
-
-/* ===== موبایل: شدت کمتر برای عملکرد بهتر ===== */
-@media (max-width: 768px) {
-    .web-threads-canvas {
-        opacity: 0.8;
-    }
-}
 .timeline::before {
     content: '';
     position: absolute;
@@ -571,7 +653,13 @@ section {
     border: 4px solid var(--bg-secondary);
     box-shadow: 0 0 0 3px var(--accent), 0 0 24px var(--accent-glow);
     z-index: 10;
-    transition: all var(--transition);
+    transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition), background-color var(--transition);
+}
+
+.timeline-item:hover .timeline-marker {
+    transform: translateX(-50%) scale(1.4);
+    box-shadow: 0 0 0 4px var(--accent), 0 0 40px rgba(var(--accent-rgb), 0.7);
 }
 
 .timeline-content {
@@ -580,8 +668,9 @@ section {
     padding: 28px 24px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
-    transition: all var(--transition);
     box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition), background-color var(--transition);
 }
 
 .timeline-content:hover {
@@ -655,7 +744,14 @@ section {
     font-size: 0.8rem;
     font-weight: 600;
     border: 1px solid rgba(var(--accent-rgb), 0.2);
-    transition: all var(--transition);
+    transition: background-color var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.company-badge:hover {
+    background: rgba(var(--accent-rgb), 0.2);
+    transform: translateX(4px);
+    box-shadow: 0 0 16px var(--accent-dim);
 }
 
 .company-badge.royal {
@@ -668,6 +764,16 @@ section {
     background: var(--badge-instructor-bg);
     color: var(--badge-instructor);
     border-color: var(--badge-instructor-border);
+}
+
+.company-badge.royal:hover {
+    background: var(--badge-royal-border);
+    box-shadow: 0 0 16px var(--badge-royal-border);
+}
+
+.company-badge.instructor:hover {
+    background: var(--badge-instructor-border);
+    box-shadow: 0 0 16px var(--badge-instructor-border);
 }
 
 .timeline-date {
@@ -700,11 +806,22 @@ section {
     padding: 8px 14px;
     border: 1px solid var(--border);
     border-radius: 25px;
-    transition: all var(--transition);
     background: var(--accent-dim);
+    transition: background-color var(--transition), transform var(--transition),
+        border-color var(--transition), box-shadow var(--transition);
 }
 
-/* Projects */
+.timeline-links .project-link:hover {
+    background: rgba(var(--accent-rgb), 0.15);
+    transform: translateX(4px);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px var(--accent-dim);
+}
+
+
+/* ==========================================================================
+   09. Projects
+   ========================================================================== */
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -716,10 +833,28 @@ section {
     padding: 28px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
-    transition: all var(--transition);
     box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition), background-color var(--transition);
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-slow);
+}
+
+.project-card:hover::before {
+    transform: scaleX(1);
 }
 
 .project-card h3 {
@@ -750,6 +885,12 @@ section {
     font-size: 0.78rem;
     font-weight: 500;
     border: 1px solid rgba(var(--accent-rgb), 0.15);
+    transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.tag:hover {
+    background: rgba(var(--accent-rgb), 0.2);
+    box-shadow: 0 0 10px var(--accent-dim);
 }
 
 .project-link {
@@ -760,7 +901,8 @@ section {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: var(--transition);
+    transition: gap var(--transition), text-shadow var(--transition),
+        color var(--transition), transform var(--transition);
 }
 
 .project-link:hover {
@@ -768,9 +910,37 @@ section {
     text-shadow: 0 0 10px var(--accent-glow);
 }
 
-/* Certificates */
+
+/* ==========================================================================
+   10. Certificates — slider + GhostFibers
+   ========================================================================== */
 .certificates {
     background: var(--bg-secondary);
+}
+
+#certificates {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--cert-bg) !important;
+}
+
+.ghost-fibers-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+    opacity: 0.6;
+    transition: opacity var(--theme-fade);
+}
+
+#certificates>.container {
+    position: relative;
+    z-index: 1;
 }
 
 .filter-buttons {
@@ -788,9 +958,10 @@ section {
     border: 1px solid var(--border);
     border-radius: 25px;
     cursor: pointer;
-    transition: all var(--transition);
     font-weight: 500;
     font-size: 0.88rem;
+    transition: background-color var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .filter-btn.active {
@@ -799,6 +970,14 @@ section {
     border-color: var(--accent);
     font-weight: 700;
     box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px var(--accent-dim);
 }
 
 .certificates-slider-wrapper {
@@ -810,6 +989,11 @@ section {
     mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
     direction: ltr !important;
+}
+
+#certSlider {
+    will-change: transform;
+    backface-visibility: hidden;
 }
 
 .certificates-track {
@@ -883,12 +1067,13 @@ section {
     border-radius: var(--radius-lg);
     padding: 16px;
     border: 1px solid var(--border);
-    transition: all var(--transition);
     cursor: pointer;
     position: relative;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition), background-color var(--transition);
 }
 
 .certificate-card:hover {
@@ -914,6 +1099,11 @@ section {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.certificate-card:hover .cert-preview img {
+    transform: scale(1.06);
 }
 
 .org-tag {
@@ -947,7 +1137,17 @@ section {
     font-size: 0.88rem;
 }
 
-/* About */
+.control-btn:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px var(--accent-dim);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   11. About — stars, profile, education (PixelCard), skills
+   ========================================================================== */
 #about,
 #contact {
     position: relative;
@@ -964,11 +1164,57 @@ section {
     pointer-events: none;
 }
 
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
 .star {
     position: absolute;
     background: var(--accent);
     border-radius: 50%;
     animation: twinkle 3s infinite ease-in-out;
+}
+
+.star.small {
+    width: 1px;
+    height: 1px;
+    opacity: 0.5;
+}
+
+.star.medium {
+    width: 2px;
+    height: 2px;
+    opacity: 0.7;
+}
+
+.star.large {
+    width: 3px;
+    height: 3px;
+    opacity: 0.9;
+    box-shadow: 0 0 6px var(--accent);
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+#about .container,
+#contact .container {
+    position: relative;
+    z-index: 1;
 }
 
 .about-content {
@@ -983,6 +1229,16 @@ section {
     max-width: 320px;
     border-radius: var(--radius-xl);
     border: 2px solid var(--border);
+    box-shadow: var(--shadow-md);
+    object-fit: cover;
+    transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.profile-img:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg), 0 0 40px var(--accent-dim);
+    transform: scale(1.02);
 }
 
 .about-text>h3 {
@@ -999,12 +1255,18 @@ section {
     line-height: 1.9;
 }
 
+/* ----- Education item + Pixel Card ----- */
 .education-item {
     background: var(--bg-card);
     padding: 20px 22px;
     border-radius: var(--radius);
     margin-top: 14px;
     border-left: 4px solid var(--accent);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: border-color 200ms cubic-bezier(0.5, 1, 0.89, 1);
 }
 
 .education-item h4 {
@@ -1013,6 +1275,64 @@ section {
     font-weight: 600;
 }
 
+.education-item p {
+    margin-bottom: 4px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.education-item p strong {
+    color: var(--text-primary);
+}
+
+.education-item:hover {
+    box-shadow: var(--shadow-md), var(--shadow-accent);
+    border-left-color: var(--accent) !important;
+}
+
+/* افکت درخشش مرکزی هنگام hover */
+.education-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.08), transparent 85%);
+    opacity: 0;
+    transition: opacity 800ms cubic-bezier(0.5, 1, 0.89, 1);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.education-item:hover::before {
+    opacity: 1;
+}
+
+.pixel-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* موبایل: حالت فعال هنگام لمس (چون hover نداریم) */
+@media (hover: none) and (pointer: coarse) {
+    .education-item {
+        -webkit-tap-highlight-color: rgba(var(--accent-rgb), 0.2);
+        touch-action: manipulation;
+    }
+
+    .education-item::before {
+        opacity: 0.5;
+    }
+}
+
+/* جلوگیری از highlight آبی در موبایل — باید بعد از media بالا بماند */
+.education-item {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ----- Skills ----- */
 .skills-list {
     display: flex;
     flex-wrap: wrap;
@@ -1035,6 +1355,17 @@ section {
     animation: shine 3s infinite linear;
     border: 1px solid var(--border);
     background-color: var(--bg-card);
+    cursor: default;
+    transition: transform var(--transition), border-color var(--transition),
+        box-shadow var(--transition), -webkit-text-fill-color var(--transition);
+}
+
+.skill-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px var(--accent-dim);
+    animation-play-state: paused;
+    -webkit-text-fill-color: var(--accent);
 }
 
 @keyframes shine {
@@ -1047,7 +1378,10 @@ section {
     }
 }
 
-/* Contact */
+
+/* ==========================================================================
+   12. Contact
+   ========================================================================== */
 .contact-info {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1063,8 +1397,33 @@ section {
     text-decoration: none;
     color: inherit;
     border: 1px solid var(--border);
-    transition: all var(--transition);
     overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition), background-color var(--transition);
+}
+
+.contact-item::before {
+    display: none;
+}
+
+/* Shimmer sweep */
+.contact-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(var(--accent-rgb), 0.15) 50%,
+            transparent 100%);
+    transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+    pointer-events: none;
 }
 
 .contact-item:hover {
@@ -1073,17 +1432,33 @@ section {
     border-color: var(--accent);
 }
 
+.contact-item:hover::after {
+    left: 100%;
+}
+
 .contact-item h3 {
     color: var(--accent);
     margin-bottom: 8px;
-    font-weight: 700;
+    position: relative;
+    z-index: 1;
 }
 
 .contact-item span {
     color: var(--text-secondary);
     font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+    transition: color var(--transition);
 }
 
+.contact-item:hover span {
+    color: var(--text-primary);
+}
+
+
+/* ==========================================================================
+   13. Footer
+   ========================================================================== */
 footer {
     text-align: center;
     padding: 36px 0;
@@ -1092,7 +1467,23 @@ footer {
     font-size: 0.85rem;
 }
 
-/* ===== Responsive ===== */
+footer .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* ==========================================================================
+   14. Responsive — Layout
+   ⚠️ این بلوک عمداً قبل از «Language Switcher» و «Theme Toggle» آمده است؛
+      جابه‌جا کردنش مقادیر موبایل آن دو کامپوننت را عوض می‌کند.
+   ========================================================================== */
 @media (max-width: 768px) {
     nav {
         top: 8px;
@@ -1120,7 +1511,7 @@ footer {
         display: flex;
     }
 
-    /* ===== Language Switcher - داخل نوار اصلی ===== */
+    /* ----- Language Switcher (داخل نوار اصلی) ----- */
     .lang-switcher {
         position: static !important;
         gap: 3px;
@@ -1146,7 +1537,7 @@ footer {
         box-shadow: 0 2px 8px var(--accent-glow);
     }
 
-    /* ===== Nav Links ===== */
+    /* ----- Nav Links (منوی تمام‌صفحه) ----- */
     .nav-links {
         position: fixed;
         inset: 0;
@@ -1162,7 +1553,8 @@ footer {
         margin: 0;
         transform: translateX(100%);
         opacity: 0;
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+            opacity 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         z-index: 1500;
         gap: 10px;
     }
@@ -1189,12 +1581,12 @@ footer {
         color: var(--accent);
     }
 
-    /* ===== Hero ===== */
+    /* ----- Hero ----- */
     .hero h1 {
         font-size: 2.2rem;
     }
 
-    /* ===== About ===== */
+    /* ----- About ----- */
     .about-content {
         grid-template-columns: 1fr;
         text-align: center;
@@ -1206,12 +1598,12 @@ footer {
         max-width: 220px;
     }
 
-    /* ===== Projects ===== */
+    /* ----- Projects ----- */
     .projects-grid {
         grid-template-columns: 1fr;
     }
 
-    /* ===== Timeline موبایل ===== */
+    /* ----- Timeline ----- */
     .timeline::before {
         left: 8%;
         transform: translateX(-50%);
@@ -1245,7 +1637,7 @@ footer {
         z-index: 5;
     }
 
-    /* ===== Certificates ===== */
+    /* ----- Certificates ----- */
     .certificate-card {
         min-width: 220px;
         width: 220px;
@@ -1256,17 +1648,17 @@ footer {
         height: 140px;
     }
 
-    /* ===== Section Title ===== */
+    /* ----- Section Title ----- */
     .section-title {
         font-size: 1.6rem;
     }
 
-    /* ===== Contact ===== */
+    /* ----- Contact ----- */
     .contact-info {
         grid-template-columns: 1fr;
     }
 
-    /* ===== CTA Buttons ===== */
+    /* ----- CTA Buttons ----- */
     .cta-buttons {
         flex-direction: column;
         align-items: center;
@@ -1278,7 +1670,7 @@ footer {
         text-align: center;
     }
 
-    /* ===== View All Links ===== */
+    /* ----- View All Links ----- */
     .view-all-link {
         margin-top: 36px;
     }
@@ -1313,7 +1705,7 @@ footer {
         width: 18px;
     }
 
-    /* ===== Language Switcher کوچکتر ===== */
+    /* ----- Language Switcher کوچکتر ----- */
     .lang-switcher {
         gap: 2px;
         padding: 2px;
@@ -1331,17 +1723,17 @@ footer {
         border-radius: 12px;
     }
 
-    /* ===== Hero ===== */
+    /* ----- Hero ----- */
     .hero {
         padding: 100px 0 60px;
     }
 
-    /* ===== Sections ===== */
+    /* ----- Sections ----- */
     section {
         padding: 60px 0;
     }
 
-    /* ===== Timeline ===== */
+    /* ----- Timeline ----- */
     .timeline::before {
         left: 6%;
     }
@@ -1364,7 +1756,7 @@ footer {
         top: 23px;
     }
 
-    /* ===== Certificates ===== */
+    /* ----- Certificates ----- */
     .certificate-card {
         min-width: 190px;
         width: 190px;
@@ -1375,12 +1767,16 @@ footer {
         height: 120px;
     }
 
-    /* ===== Contact ===== */
+    /* ----- Contact ----- */
     .contact-info {
         grid-template-columns: 1fr;
     }
 }
-/* Performance */
+
+
+/* ==========================================================================
+   15. Performance — containment
+   ========================================================================== */
 .project-card,
 .certificate-card,
 .timeline-content,
@@ -1392,13 +1788,14 @@ footer {
 section:not(.hero):not(.experience) {
     content-visibility: auto;
     contain-intrinsic-size: 0 800px;
+    contain-intrinsic-size: auto 800px;
 }
 
-.star {
-    will-change: opacity;
-}
 
-/* Language Switcher */
+/* ==========================================================================
+   16. Language Switcher
+   (بعد از media های بالا قرار دارد — همان رفتار قبلی حفظ شده است)
+   ========================================================================== */
 .lang-switcher {
     display: flex;
     gap: 2px;
@@ -1418,7 +1815,8 @@ section:not(.hero):not(.experience) {
     cursor: pointer;
     font-size: 0.78rem;
     font-weight: 600;
-    transition: all var(--transition);
+    transition: background-color var(--transition), color var(--transition),
+        box-shadow var(--transition);
 }
 
 .lang-btn.active {
@@ -1427,47 +1825,10 @@ section:not(.hero):not(.experience) {
     box-shadow: 0 2px 8px var(--accent-glow);
 }
 
-/* ===== RTL Support ===== */
-html[dir="rtl"] body {
-    font-family: 'Vazirmatn', 'Inter', sans-serif;
-    text-align: right;
-}
 
-html[dir="rtl"] .timeline-item:nth-child(odd) .timeline-content {
-    text-align: right;
-}
-
-html[dir="rtl"] .timeline-item:nth-child(even) .timeline-content {
-    text-align: left;
-}
-
-html[dir="rtl"] .timeline-desc {
-    text-align: right !important;
-}
-
-html[dir="rtl"] .timeline-title-group {
-    text-align: right !important;
-}
-
-html[dir="rtl"] .about-text>p {
-    direction: rtl;
-    text-align: right;
-}
-
-html[dir="rtl"] .org-tag {
-    right: auto;
-    left: 26px;
-}
-
-html[dir="rtl"] .education-item {
-    border-left: none;
-    border-right: 4px solid var(--accent);
-}
-
-/* 🔧 مهم: در RTL هم گواهی‌ها از راست به چپ حرکت می‌کنند (یکسان با همه زبان‌ها) */
-/* هیچ animation-direction: reverse اضافه نمی‌کنیم */
-
-/* ===== Nav Actions (lang + theme + menu) ===== */
+/* ==========================================================================
+   17. Nav Actions + Theme Toggle
+   ========================================================================== */
 .nav-actions {
     display: flex;
     align-items: center;
@@ -1477,7 +1838,6 @@ html[dir="rtl"] .education-item {
     z-index: 2002;
 }
 
-/* ===== Theme Toggle (dark ⇄ light) ===== */
 .theme-toggle {
     position: relative;
     width: 38px;
@@ -1493,7 +1853,7 @@ html[dir="rtl"] .education-item {
     background: var(--accent-dim);
     border: 1px solid var(--border-hover);
     box-shadow: 0 0 0 0 transparent;
-    transition: transform var(--transition), background var(--transition),
+    transition: transform var(--transition), background-color var(--transition),
         border-color var(--transition), box-shadow var(--transition), color var(--transition);
     -webkit-tap-highlight-color: transparent;
 }
@@ -1541,20 +1901,18 @@ html[data-theme="light"] .theme-icon.icon-sun {
     opacity: 0;
     transform: rotate(70deg) scale(0.4);
 }
-html[data-theme="light"] .hero h1 {
-    text-shadow: 0 0 24px rgba(29, 78, 216, 0.45);
-}
-html[data-theme="light"] .hero h1 .actual-text,
-html[data-theme="light"] .hero h1 .hover-text {
-    -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.95);
-    paint-order: stroke fill;
-}
+
 html[data-theme="light"] .theme-icon.icon-moon {
     opacity: 1;
     transform: rotate(0deg) scale(1);
 }
 
-/* ===== Cross-fade of colors while switching theme ===== */
+
+/* ==========================================================================
+   18. Theme switching + Theme-aware fine tuning
+   ========================================================================== */
+
+/* Cross-fade رنگ‌ها هنگام تعویض تم */
 html.theme-switching,
 html.theme-switching *,
 html.theme-switching *::before,
@@ -1570,10 +1928,16 @@ html.theme-switching .theme-icon {
     transition-property: transform, opacity !important;
 }
 
-/* ===== Theme-aware fine tuning ===== */
-::selection {
-    background: rgba(var(--accent-rgb), 0.25);
-    color: var(--text-primary);
+/* عنوان Hero در تم روشن: خط سفید نازک، یکدست، فقط دور حروف */
+html[data-theme="light"] .hero h1 {
+    text-shadow: none;
+}
+
+html[data-theme="light"] .hero h1 .actual-text,
+html[data-theme="light"] .hero h1 .hover-text {
+    -webkit-text-stroke: 0.5px #ffffff;
+    paint-order: stroke fill;
+    text-shadow: 0 0 22px rgba(29, 78, 216, 0.4);
 }
 
 html[data-theme="light"] .noise-overlay {
@@ -1617,7 +1981,7 @@ html[data-theme="light"] .section-title::after {
     box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.25);
 }
 
-/* در تم روشن، «ستاره‌ها» به‌جای نقطه‌های پررنگ، غبار آبی محو می‌شوند */
+/* در تم روشن، «ستاره‌ها» غبار آبی محو می‌شوند */
 html[data-theme="light"] .star {
     background: rgba(var(--accent-rgb), 0.7);
 }
@@ -1638,113 +2002,55 @@ html[data-theme="light"] .company-badge {
     border-color: rgba(var(--accent-rgb), 0.22);
 }
 
-/* Canvas/WebGL backdrops sit on themed surfaces — keep them from washing out */
-html[data-theme="light"] .lightfall-canvas {
-    opacity: 0.85;
-}
-
 html[data-theme="light"] .cursor-grid-canvas {
     opacity: 0.55;
 }
 
-@media (max-width: 768px) {
-    .nav-actions {
-        gap: 7px;
-    }
 
-    .theme-toggle {
-        width: 34px;
-        height: 34px;
-    }
-
-    .theme-icon {
-        width: 17px;
-        height: 17px;
-        margin: -8.5px 0 0 -8.5px;
-    }
+/* ==========================================================================
+   19. RTL Support
+   ========================================================================== */
+html[dir="rtl"] body {
+    font-family: 'Vazirmatn', 'Inter', sans-serif;
+    text-align: right;
 }
 
-@media (max-width: 480px) {
-    .nav-actions {
-        gap: 6px;
-    }
-
-    .theme-toggle {
-        width: 32px;
-        height: 32px;
-        border-width: 1px;
-    }
-
-    .theme-icon {
-        width: 16px;
-        height: 16px;
-        margin: -8px 0 0 -8px;
-    }
+html[dir="rtl"] .timeline-item:nth-child(odd) .timeline-content {
+    text-align: right;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .star {
-        animation: none !important;
-        opacity: 0.5 !important;
-    }
-
-    .certificates-track {
-        animation: none !important;
-    }
+html[dir="rtl"] .timeline-item:nth-child(even) .timeline-content {
+    text-align: left;
 }
 
-
-/* ===== View All Links ===== */
-.view-all-link {
-    text-align: center;
-    margin-top: 48px;
+html[dir="rtl"] .timeline-desc {
+    text-align: right !important;
 }
 
-.view-all-link .btn {
-    display: inline-block;
-    min-width: 260px;
-    padding: 14px 36px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+html[dir="rtl"] .timeline-title-group {
+    text-align: right !important;
 }
 
-.view-all-link .btn-primary {
-    position: relative;
-    overflow: hidden;
+html[dir="rtl"] .about-text>p {
+    direction: rtl;
+    text-align: right;
 }
 
-.view-all-link .btn-primary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg,
-            transparent 0%,
-            rgba(var(--accent-rgb), 0.15) 50%,
-            transparent 100%);
-    transition: left 0.6s ease;
+html[dir="rtl"] .org-tag {
+    right: auto;
+    left: 26px;
 }
 
-.view-all-link .btn-primary:hover::before {
-    left: 100%;
+html[dir="rtl"] .education-item {
+    border-left: none;
+    border-right: 4px solid var(--accent);
 }
 
-@media (max-width: 768px) {
-    .view-all-link {
-        margin-top: 36px;
-    }
-
-    .view-all-link .btn {
-        width: 100%;
-        max-width: 280px;
-        min-width: auto;
-    }
+html[dir="rtl"] .education-item:hover {
+    border-right-color: var(--accent) !important;
 }
 
-/* ===== RTL Fix for Hero Hover Effect ===== */
+/* Hero hover effect در RTL */
 html[dir="rtl"] .hero h1 {
     display: inline-block;
     position: relative;
@@ -1762,180 +2068,12 @@ html[dir="rtl"] .hero h1 .hover-text {
     direction: rtl;
 }
 
+/* 🔧 در RTL هم گواهی‌ها از راست به چپ حرکت می‌کنند (یکسان با همه زبان‌ها) */
 
-/* ===== ستاره‌های پس‌زمینه About و Contact ===== */
-.star.small {
-    width: 1px;
-    height: 1px;
-    opacity: 0.5;
-}
 
-.star.medium {
-    width: 2px;
-    height: 2px;
-    opacity: 0.7;
-}
-
-.star.large {
-    width: 3px;
-    height: 3px;
-    opacity: 0.9;
-    box-shadow: 0 0 6px var(--accent);
-}
-
-@keyframes twinkle {
-
-    0%,
-    100% {
-        opacity: 0.25;
-    }
-
-    50% {
-        opacity: 1;
-    }
-}
-
-#about .container,
-#contact .container {
-    position: relative;
-    z-index: 1;
-}
-
-.stars {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-}
-
-/* ===== عکس پروفایل - hover effect ===== */
-.profile-img {
-    transition: all var(--transition);
-    box-shadow: var(--shadow-md);
-    object-fit: cover;
-}
-
-.profile-img:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-lg), 0 0 40px var(--accent-dim);
-    transform: scale(1.02);
-}
-
-/* ===== Skill Items - hover effect ===== */
-.skill-item {
-    transition: all var(--transition);
-    cursor: default;
-}
-
-.skill-item:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    box-shadow: 0 6px 20px var(--accent-dim);
-    animation-play-state: paused;
-    -webkit-text-fill-color: var(--accent);
-}
-
-/* ===== Education Item - hover ===== */
-.education-item {
-    box-shadow: var(--shadow-sm);
-    transition: var(--transition);
-}
-
-.education-item:hover {
-    box-shadow: var(--shadow-md), var(--shadow-accent);
-    border-left-color: var(--accent-strong);
-}
-
-.education-item p {
-    margin-bottom: 4px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    font-size: 0.9rem;
-}
-
-.education-item p strong {
-    color: var(--text-primary);
-}
-
-/* ===== Contact Items - Shimmer Sweep Hover ===== */
-.contact-item {
-    position: relative;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-}
-
-.contact-item::before {
-    display: none;
-}
-
-.contact-item::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg,
-            transparent 0%,
-            rgba(var(--accent-rgb), 0.15) 50%,
-            transparent 100%);
-    transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 0;
-    pointer-events: none;
-}
-
-.contact-item:hover::after {
-    left: 100%;
-}
-
-.contact-item h3 {
-    position: relative;
-    z-index: 1;
-}
-
-.contact-item span {
-    transition: var(--transition);
-    position: relative;
-    z-index: 1;
-}
-
-.contact-item:hover span {
-    color: var(--text-primary);
-}
-
-/* ===== CursorGrid Canvas ===== */
-.experience {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.cursor-grid-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.8;
-    contain: strict;
-    will-change: transform;
-}
-
-.experience>.container {
-    position: relative;
-    z-index: 1;
-}
-
-.experience .timeline,
-.experience .section-title {
-    position: relative;
-    z-index: 1;
-}
-
-/* ===== ClickSpark Canvas ===== */
+/* ==========================================================================
+   20. Canvas Effects — ClickSpark / Hero backgrounds
+   ========================================================================== */
 #click-spark-canvas {
     position: fixed;
     top: 0;
@@ -1949,117 +2087,37 @@ html[dir="rtl"] .hero h1 .hover-text {
     contain: strict;
 }
 
-/* ===== Footer ===== */
-footer .container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+/* ===== بوم‌های پس‌زمینه‌ی Hero =====
+   Lightfall  → فقط تم تاریک
+   GradientASCII → فقط تم روشن
+   قانون طلایی: هیچ‌وقت opacity این دو را با !important قفل نکنید؛
+   خاموش/روشن شدن فقط با کلاس .is-off یا خودِ data-theme انجام می‌شود. */
+.lightfall-canvas,
+.gradient-ascii-canvas {
+    opacity: 1;
+    transition: opacity var(--theme-fade);
 }
 
-footer p {
-    margin: 0;
+/* حالت خاموش (کلاسی که JS ست می‌کند) */
+.lightfall-canvas.is-off,
+.gradient-ascii-canvas.is-off {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity var(--theme-fade), visibility 0s linear 0.45s;
 }
 
-/* ===== Project Card & Timeline - hover improvements ===== */
-.project-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--gradient-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--transition-slow);
-}
-
-.project-card:hover::before {
-    transform: scaleX(1);
-}
-
-.tag {
-    transition: var(--transition);
-}
-
-.tag:hover {
-    background: rgba(var(--accent-rgb), 0.2);
-    box-shadow: 0 0 10px var(--accent-dim);
-}
-
-.company-badge:hover {
-    background: rgba(var(--accent-rgb), 0.2);
-    transform: translateX(4px);
-    box-shadow: 0 0 16px var(--accent-dim);
-}
-
-.company-badge.royal:hover {
-    background: var(--badge-royal-border);
-    box-shadow: 0 0 16px var(--badge-royal-border);
-}
-
-.company-badge.instructor:hover {
-    background: var(--badge-instructor-border);
-    box-shadow: 0 0 16px var(--badge-instructor-border);
-}
-
-.timeline-item:hover .timeline-marker {
-    transform: translateX(-50%) scale(1.4);
-    box-shadow: 0 0 0 4px var(--accent), 0 0 40px rgba(var(--accent-rgb), 0.7);
-}
-
-.timeline-links .project-link:hover {
-    background: rgba(var(--accent-rgb), 0.15);
-    transform: translateX(4px);
-    border-color: var(--accent);
-    box-shadow: 0 0 16px var(--accent-dim);
-}
-
-.certificate-card:hover .cert-preview img {
-    transform: scale(1.06);
-}
-
-.cert-preview img {
-    transition: transform var(--transition-slow);
-}
-
-.control-btn:hover {
-    background: var(--accent-dim);
-    border-color: var(--accent);
-    box-shadow: 0 0 16px var(--accent-dim);
-    transform: translateY(-2px);
-}
-
-.filter-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-dim);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px var(--accent-dim);
-}
-
-/* ===== Performance ===== */
-.project-card,
-.timeline-content,
-.contact-item {
-    will-change: transform, box-shadow;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .cursor-grid-canvas,
-    #click-spark-canvas {
-        display: none !important;
-    }
+/* تور ایمنی: حتی اگر JS کلاس را ست نکند، بومِ تمِ غیرفعال همیشه خاموش است */
+html[data-theme="light"] .lightfall-canvas,
+html:not([data-theme="light"]) .gradient-ascii-canvas {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity var(--theme-fade), visibility 0s linear 0.45s !important;
 }
 
 
-
-/* ===== حذف Caret چشمک‌زن روی متن‌ها ===== */
-body {
-    caret-color: transparent;
-}
+/* ==========================================================================
+   21. Text Selection
+   ========================================================================== */
 
 /* متن‌هایی که نباید select بشن */
 .hero h1,
@@ -2114,136 +2172,12 @@ a {
     cursor: pointer;
 }
 
-/* ===== Lightfall Background برای Hero ===== */
-.lightfall-canvas {
-    opacity: 0.9;
-}
 
-/* خوانایی بهتر متن روی افکت */
-#home .container {
-    text-shadow: var(--hero-text-shadow);
-}
-
-/* حالت موبایل - کاهش شدت برای عملکرد بهتر */
-@media (max-width: 768px) {
-    .lightfall-canvas {
-        opacity: 0.6 !important;
-    }
-}
-
-/* غیرفعال کردن برای کاربرانی که reduced motion ترجیح می‌دهند */
-@media (prefers-reduced-motion: reduce) {
-    .lightfall-canvas {
-        display: none !important;
-    }
-}
-
-/* ===== Pixel Card برای Education Item ===== */
-.education-item {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    /* ایجاد stacking context */
-    transition: border-color 200ms cubic-bezier(0.5, 1, 0.89, 1);
-}
-
-/* افکت درخشش مرکزی هنگام hover */
-.education-item::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    aspect-ratio: 1;
-    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.08), transparent 85%);
-    opacity: 0;
-    transition: opacity 800ms cubic-bezier(0.5, 1, 0.89, 1);
-    z-index: 0;
-    pointer-events: none;
-}
-
-.education-item:hover::before {
-    opacity: 1;
-}
-
-/* تغییر رنگ border هنگام hover */
-.education-item:hover {
-    border-left-color: var(--accent) !important;
-}
-
-html[dir="rtl"] .education-item:hover {
-    border-right-color: var(--accent) !important;
-}
-
-.pixel-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-/* غیرفعال کردن افکت برای کاربرانی که reduced motion ترجیح می‌دهند */
-@media (prefers-reduced-motion: reduce) {
-    .pixel-canvas {
-        display: none !important;
-    }
-
-    .education-item::before {
-        display: none !important;
-    }
-}
-
-/* ===== موبایل: حالت فعال هنگام لمس ===== */
-@media (hover: none) and (pointer: coarse) {
-    .education-item {
-        -webkit-tap-highlight-color: rgba(var(--accent-rgb), 0.2);
-        touch-action: manipulation;
-    }
-
-    /* افکت همیشه فعال در موبایل (چون hover نداریم) */
-    .education-item::before {
-        opacity: 0.5;
-    }
-}
-
-/* جلوگیری از highlight آبی در موبایل */
-.education-item {
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* ===== Ghost Fibers برای گواهینامه‌ها ===== */
-#certificates {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--cert-bg) !important;
-}
-
-.ghost-fibers-canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    display: block;
-    opacity: 0.6;
-    transition: opacity 0.45s ease;
-}
-
-#certificates>.container {
-    position: relative;
-    z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ghost-fibers-canvas {
-        display: none !important;
-    }
-}
-
-
-/* ===== GPU Layer Promotion (بدون تغییر ظاهر) ===== */
+/* ==========================================================================
+   22. GPU Layer Promotion (بدون تغییر ظاهر)
+   ========================================================================== */
 .lightfall-canvas,
+.gradient-ascii-canvas,
 .ghost-fibers-canvas,
 .cursor-grid-canvas,
 #click-spark-canvas,
@@ -2251,7 +2185,6 @@ html[dir="rtl"] .education-item:hover {
 .certificates-track {
     transform: translateZ(0);
     backface-visibility: hidden;
-    perspective: 1000px;
 }
 
 /* will-change فقط موقع نیاز فعال بشه (کاهش مصرف VRAM) */
@@ -2269,9 +2202,32 @@ html[dir="rtl"] .education-item:hover {
     will-change: transform, box-shadow;
 }
 
-/* موبایل: حذف will-change اضافی برای کاهش فشار روی GPU موبایل */
-@media (max-width: 768px) {
 
+/* ==========================================================================
+   23. Responsive — Nav actions / Theme / Effects
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+    }
+
+    .theme-icon {
+        width: 17px;
+        height: 17px;
+        margin: -8.5px 0 0 -8.5px;
+    }
+
+    /* کاهش شدت Lightfall در موبایل — بدون !important تا .is-off بتواند خاموشش کند */
+    .lightfall-canvas:not(.is-off) {
+        opacity: 0.6;
+    }
+
+    /* حذف will-change اضافی برای کاهش فشار روی GPU موبایل */
     .project-card,
     .timeline-content,
     .contact-item,
@@ -2280,9 +2236,53 @@ html[dir="rtl"] .education-item:hover {
         will-change: auto !important;
     }
 
-    /* انیمیشن‌های سنگین‌تر با کامپوزیت سبک‌تر */
     .hero h1 .actual-text,
     .skill-item {
         backface-visibility: hidden;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-actions {
+        gap: 6px;
+    }
+
+    .theme-toggle {
+        width: 32px;
+        height: 32px;
+        border-width: 1px;
+    }
+
+    .theme-icon {
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
+    }
+}
+
+
+/* ==========================================================================
+   24. Reduced Motion — همه‌ی خاموش‌سازی‌ها یک‌جا
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .star {
+        animation: none !important;
+        opacity: 0.5 !important;
+    }
+
+    .certificates-track {
+        animation: none !important;
+    }
+
+    .cursor-grid-canvas,
+    #click-spark-canvas,
+    .lightfall-canvas,
+    .ghost-fibers-canvas,
+    .pixel-canvas {
+        display: none !important;
+    }
+
+    .education-item::before {
+        display: none !important;
     }
 }

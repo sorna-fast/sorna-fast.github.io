@@ -6,49 +6,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#070b14">
+    <meta name="description"
+        content="Masoud Ghasemi (sorna-fast) — Python Backend & AI Engineer. Django, FastAPI, TensorFlow, computer vision and scalable APIs.">
     <title>Masoud Ghasemi</title>
+
+    <!-- تم + جهت + زبان قبل از اولین paint (بدون هیچ پرش رنگی/چیدمانی) -->
     <script>
-        /* تم را قبل از رندر شدن صفحه اعمال می‌کند تا هیچ پرش رنگی دیده نشود */
         (function () {
+            var root = document.documentElement;
+            var theme = 'dark';
             try {
                 var stored = localStorage.getItem('site-theme');
                 var manual = false;
                 try { manual = sessionStorage.getItem('site-theme-manual') === '1'; } catch (e) { }
                 var forced = /[?&]theme=(light|dark)\b/.exec(window.location.search);
-                var theme;
-                if (manual && (stored === 'light' || stored === 'dark')) {
-                    theme = stored;
-                } else if (forced) {
-                    theme = forced[1];
-                } else {
-                    theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+                if (manual && (stored === 'light' || stored === 'dark')) theme = stored;
+                else if (forced) theme = forced[1];
+                else if (stored === 'light' || stored === 'dark') theme = stored;
+            } catch (e) { }
+            root.setAttribute('data-theme', theme);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#070b14');
+
+            try {
+                var lang = localStorage.getItem('site-lang');
+                if (lang === 'fa') {
+                    root.setAttribute('dir', 'rtl');
+                    root.setAttribute('lang', 'fa');
+                    var f = document.createElement('link');
+                    f.id = 'persian-font';
+                    f.rel = 'stylesheet';
+                    f.href = 'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap';
+                    document.head.appendChild(f);
+                } else if (lang === 'de') {
+                    root.setAttribute('lang', 'de');
                 }
-                document.documentElement.setAttribute('data-theme', theme);
-                var meta = document.querySelector('meta[name="theme-color"]');
-                if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#070b14');
-            } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
+            } catch (e) { }
         })();
     </script>
+
     <link rel="icon" href="./icon.png" type="image/png">
-    <link rel="stylesheet" href="style.css">
-    <link id="persian-font" rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
-        media="print" onload="this.media='all'">
-    <link rel="preload" as="image" href="./icon.png">
-    <link rel="preload" as="image" href="./profile.png">
-    
-    <!-- اتصال زودهنگام به گیت‌هاب برای اسلایدر گواهینامه‌ها -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://api.github.com">
     <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
+    <link rel="preload" as="image" href="./icon.png" fetchpriority="high">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CSS بحرانیِ صفحه‌ی لودینگ: بدون وابستگی به JS از همان اولین فریم دیده می‌شود -->
+    <style>
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary, #070b14);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 32px;
+            transition: opacity .6s cubic-bezier(.22, 1, .36, 1), visibility .6s;
+        }
+
+        #loading-screen.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #loading-screen .loader {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            transform: rotate(45deg);
+            opacity: .9;
+        }
+
+        #loading-screen .loader-square {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            margin: 2px;
+            border-radius: 3px;
+            background: var(--accent, #64ffda);
+            box-shadow: 0 0 8px var(--accent-dim, rgba(100, 255, 218, .15));
+            animation: square-animation 10s ease-in-out infinite both;
+        }
+
+        #loading-screen .loader-square:nth-of-type(1) { animation-delay: 0s; }
+        #loading-screen .loader-square:nth-of-type(2) { animation-delay: -1.4286s; }
+        #loading-screen .loader-square:nth-of-type(3) { animation-delay: -2.8571s; }
+        #loading-screen .loader-square:nth-of-type(4) { animation-delay: -4.2857s; }
+        #loading-screen .loader-square:nth-of-type(5) { animation-delay: -5.7143s; }
+        #loading-screen .loader-square:nth-of-type(6) { animation-delay: -7.1429s; }
+        #loading-screen .loader-square:nth-of-type(7) { animation-delay: -8.5714s; }
+
+        #loading-screen .loading-text {
+            color: var(--accent, #64ffda);
+            font-size: .85rem;
+            font-weight: 500;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            opacity: .7;
+            animation: loadingPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { opacity: .4; }
+            50% { opacity: .9; }
+        }
+
+        @keyframes square-animation {
+            0%, 10.5% { left: 0; top: 0; }
+            12.5%, 23% { left: 26px; top: 0; }
+            25%, 35.5% { left: 52px; top: 0; }
+            37.5%, 48% { left: 52px; top: 26px; }
+            50%, 60.5% { left: 26px; top: 26px; }
+            62.5%, 73% { left: 26px; top: 52px; }
+            75%, 85.5% { left: 0; top: 52px; }
+            87.5%, 98% { left: 0; top: 26px; }
+            100% { left: 0; top: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #loading-screen .loader-square,
+            #loading-screen .loading-text { animation: none; }
+        }
+    </style>
+    <noscript>
+        <style>#loading-screen { display: none !important; }</style>
+    </noscript>
 </head>
 
 <body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" aria-hidden="true">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+        </div>
+        <div class="loading-text">Loading</div>
+    </div>
+
     <!-- Navigation -->
-    <nav id="navbar">
-        <a href="#home" class="logo">
-            <img src="./icon.png" alt="Masoud Ghasemi" loading="lazy" decoding="async">
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="#home" class="logo" aria-label="Masoud Ghasemi — home">
+            <img src="./icon.png" alt="Masoud Ghasemi" width="52" height="52" decoding="async" fetchpriority="high">
         </a>
         <ul class="nav-links">
             <li><a href="#home" data-i18n="nav.home">Home</a></li>
@@ -59,10 +168,10 @@
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
         <div class="nav-actions">
-            <div class="lang-switcher" id="langSwitcher">
-                <button class="lang-btn active" data-lang="en" title="English">EN</button>
-                <button class="lang-btn" data-lang="de" title="Deutsch">DE</button>
-                <button class="lang-btn" data-lang="fa" title="فارسی">فا</button>
+            <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language">
+                <button class="lang-btn active" type="button" data-lang="en" title="English">EN</button>
+                <button class="lang-btn" type="button" data-lang="de" title="Deutsch">DE</button>
+                <button class="lang-btn" type="button" data-lang="fa" title="فارسی">فا</button>
             </div>
             <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
                 aria-pressed="false" title="Switch to light theme">
@@ -81,73 +190,83 @@
                 </svg>
             </button>
             <div class="hamburger" role="button" tabindex="0" aria-label="Menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="home">
         <div class="container">
-            <h1 onclick="window.location.href='#about'" style="cursor: pointer;">
+            <h1 id="heroTitle">
                 <span class="actual-text" data-i18n="hero.name">Masoud Ghasemi</span>
-                <span class="hover-text" data-i18n="hero.name">Masoud Ghasemi</span>
+                <span class="hover-text" data-i18n="hero.name" aria-hidden="true">Masoud Ghasemi</span>
             </h1>
-            <h2 data-i18n="hero.title">Python Backend & AI Engineer</h2>
+            <h2 data-i18n="hero.title">Python Backend &amp; AI Engineer</h2>
             <p data-i18n="hero.subtitle" data-text="Building scalable APIs and AI models">Building scalable APIs and AI
                 models</p>
             <div class="cta-buttons">
                 <a href="#experience" class="btn btn-primary" data-i18n="hero.cta1">Work Experience</a>
-                <a href="https://github.com/sorna-fast" target="_blank" class="btn btn-secondary"
-                    data-i18n="hero.cta2">GitHub</a>
+                <a href="https://github.com/sorna-fast" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary" data-i18n="hero.cta2">GitHub</a>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section -->
+    <!-- Experience -->
     <section class="experience" id="experience">
         <div class="container">
             <h2 class="section-title" data-i18n="experience.title">Work Experience</h2>
             <div class="timeline">
-                
-                <!-- ====== آیتم جدید (جدیدترین): پروژه معدن ====== -->
+
+                <!-- آیتم اول (جدیدترین): پروژه معدن -->
                 <div class="timeline-item">
                     <div class="timeline-marker"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
                             <div class="timeline-title-group">
-                                <h3 data-i18n="experience.item4.title">AI & Software Engineer</h3>
-                                <span class="company-badge" data-i18n="experience.item4.company">Khuzestan Province Industry, Mining and Trade Organization</span>
+                                <h3 data-i18n="experience.item4.title">AI &amp; Software Engineer</h3>
+                                <span class="company-badge" data-i18n="experience.item4.company">Khuzestan Province
+                                    Industry, Mining and Trade Organization</span>
                             </div>
                             <span class="timeline-date" data-i18n="experience.item4.date">Present - 2026</span>
                         </div>
                         <div class="timeline-desc" data-i18n="experience.item4.desc">
-                            Contributing to the development of an AI-powered intelligent system designed to support the digital transformation of the mining industry, starting in Khuzestan Province with the vision of nationwide implementation.
+                            Contributing to the development of an AI-powered intelligent system designed to support the
+                            digital transformation of the mining industry, starting in Khuzestan Province with the
+                            vision of nationwide implementation.
                         </div>
-                        
-                        <ul style="list-style-type: none; padding: 0; margin-bottom: 14px; color: var(--text-secondary); font-size: 0.95rem;">
-                            <li style="margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start; text-align: start;">
-                                <span style="color: var(--accent); margin-top: 3px;">•</span> 
-                                <span data-i18n="experience.item4.bullet1">Developing an AI-powered knowledge system based on mining industry laws, regulations, and domain-specific knowledge to provide intelligent guidance to industry professionals, companies, and stakeholders.</span>
+                        <ul
+                            style="list-style-type:none;padding:0;margin-bottom:14px;color:var(--text-secondary);font-size:.95rem;">
+                            <li
+                                style="margin-bottom:8px;display:flex;gap:8px;align-items:flex-start;text-align:start;">
+                                <span style="color:var(--accent);margin-top:3px;">•</span>
+                                <span data-i18n="experience.item4.bullet1">Developing an AI-powered knowledge system
+                                    based on mining industry laws, regulations, and domain-specific knowledge to provide
+                                    intelligent guidance to industry professionals, companies, and stakeholders.</span>
                             </li>
-                            <li style="margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start; text-align: start;">
-                                <span style="color: var(--accent); margin-top: 3px;">•</span> 
-                                <span data-i18n="experience.item4.bullet2">Integrating statistical data and industry information to enable intelligent analysis, monitoring, and data-driven insights.</span>
+                            <li
+                                style="margin-bottom:8px;display:flex;gap:8px;align-items:flex-start;text-align:start;">
+                                <span style="color:var(--accent);margin-top:3px;">•</span>
+                                <span data-i18n="experience.item4.bullet2">Integrating statistical data and industry
+                                    information to enable intelligent analysis, monitoring, and data-driven
+                                    insights.</span>
                             </li>
-                            <li style="margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start; text-align: start;">
-                                <span style="color: var(--accent); margin-top: 3px;">•</span> 
-                                <span data-i18n="experience.item4.bullet3">Developing an intelligent assistant capable of answering domain-specific queries and supporting decision-making through regulatory knowledge and data analysis.</span>
+                            <li
+                                style="margin-bottom:8px;display:flex;gap:8px;align-items:flex-start;text-align:start;">
+                                <span style="color:var(--accent);margin-top:3px;">•</span>
+                                <span data-i18n="experience.item4.bullet3">Developing an intelligent assistant capable
+                                    of answering domain-specific queries and supporting decision-making through
+                                    regulatory knowledge and data analysis.</span>
                             </li>
                         </ul>
                         <div class="timeline-links">
-                            <a href="https://lnkd.in/p/eeQq7fGJ" target="_blank"
-                                class="project-link" data-i18n="experience.item4.link">View LinkedIn Post: Bijan Project</a>
+                            <a href="https://lnkd.in/p/eeQq7fGJ" target="_blank" rel="noopener noreferrer"
+                                class="project-link" data-i18n="experience.item4.link">View LinkedIn Post: Bijan
+                                Project</a>
                         </div>
                     </div>
                 </div>
-                <!-- ====== پایان آیتم جدید ====== -->
 
                 <!-- آیتم دوم (پایورآسانبر) -->
                 <div class="timeline-item">
@@ -165,8 +284,8 @@
                             management system using Django, implementing automated processes that increased operational
                             efficiency by 25%.</p>
                         <div class="timeline-links">
-                            <a href="https://github.com/sorna-fast/SornaFlow" target="_blank" class="project-link"
-                                data-i18n="experience.item1.link">View Project: SornaFlow</a>
+                            <a href="https://github.com/sorna-fast/SornaFlow" target="_blank" rel="noopener noreferrer"
+                                class="project-link" data-i18n="experience.item1.link">View Project: SornaFlow</a>
                         </div>
                     </div>
                 </div>
@@ -188,7 +307,8 @@
                         </p>
                         <div class="timeline-links">
                             <a href="https://github.com/sorna-fast/royal-clinic-project" target="_blank"
-                                class="project-link" data-i18n="experience.item2.link">View Project: Royal Clinic</a>
+                                rel="noopener noreferrer" class="project-link" data-i18n="experience.item2.link">View
+                                Project: Royal Clinic</a>
                         </div>
                     </div>
                 </div>
@@ -210,8 +330,8 @@
                             practical implementations.</p>
                         <div class="timeline-links">
                             <a href="https://github.com/sorna-fast/real-estate-price-prediction-ann" target="_blank"
-                                class="project-link" data-i18n="experience.item3.link">Sample Project: Real Estate
-                                Prediction</a>
+                                rel="noopener noreferrer" class="project-link" data-i18n="experience.item3.link">Sample
+                                Project: Real Estate Prediction</a>
                         </div>
                     </div>
                 </div>
@@ -220,19 +340,19 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects -->
     <section class="projects" id="projects">
         <div class="container">
             <h2 class="section-title" data-i18n="projects.title">Projects</h2>
             <div class="projects-grid" id="projectsGrid"></div>
             <div class="view-all-link">
-                <a href="https://github.com/sorna-fast?tab=repositories" target="_blank" class="btn btn-primary"
-                    data-i18n="projects.viewAll">More Projects →</a>
+                <a href="https://github.com/sorna-fast?tab=repositories" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary" data-i18n="projects.viewAll">More Projects →</a>
             </div>
         </div>
     </section>
 
-    <!-- Certificates Section -->
+    <!-- Certificates -->
     <section class="certificates" id="certificates">
         <div class="container">
             <h2 class="section-title" data-i18n="certificates.title">Certificates</h2>
@@ -241,30 +361,32 @@
                 <div class="certificates-track" id="certSlider"></div>
             </div>
             <div class="slider-controls">
-                <button class="control-btn" id="pauseBtn" data-i18n="certificates.pause">Pause</button>
-                <button class="control-btn" id="speedBtn" data-i18n="certificates.speed">Speed Up</button>
+                <button class="control-btn" type="button" id="pauseBtn" data-i18n="certificates.pause">Pause</button>
+                <button class="control-btn" type="button" id="speedBtn" data-i18n="certificates.speed">Speed Up</button>
             </div>
             <div class="view-all-link">
-                <a href="https://github.com/sorna-fast/sorna-fast/tree/master/Certificate" target="_blank" class="btn btn-primary"
-                    data-i18n="certificates.viewAll">View All Certificates on GitHub →</a>
+                <a href="https://github.com/sorna-fast/sorna-fast/tree/master/Certificate" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-primary" data-i18n="certificates.viewAll">View All
+                    Certificates on GitHub →</a>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section id="about">
-        <div class="stars-bg-container">
+        <div class="stars-bg-container" aria-hidden="true">
             <div class="stars"></div>
         </div>
         <div class="container">
             <h2 class="section-title" data-i18n="about.title">About Me</h2>
             <div class="about-content">
-                <img src="./profile.png" alt="Backend & AI Developer" class="profile-img" loading="lazy" decoding="async">
+                <img src="./profile.png" alt="Masoud Ghasemi — Backend &amp; AI Developer" class="profile-img"
+                    loading="lazy" decoding="async">
                 <div class="about-text">
-                    <h3 data-i18n="about.role">Backend & AI Developer</h3>
+                    <h3 data-i18n="about.role">Backend &amp; AI Developer</h3>
                     <p data-i18n="about.bio">Implementing scalable APIs, database management, and developing robust
-                        architectures using Python.<br>Proven track record in building machine learning models with over 98%
-                        accuracy in image processing and medical diagnostics, utilizing TensorFlow, Keras, and
+                        architectures using Python.<br>Proven track record in building machine learning models with over
+                        98% accuracy in image processing and medical diagnostics, utilizing TensorFlow, Keras, and
                         Scikit-learn.<br>Eager to collaborate in innovative teams to develop intelligent and scalable
                         systems in the fields of data analytics and backend services.</p>
                     <div class="education-item">
@@ -280,9 +402,10 @@
             </div>
         </div>
     </section>
-    <!-- Contact Section -->
+
+    <!-- Contact -->
     <section id="contact">
-        <div class="stars-bg-container">
+        <div class="stars-bg-container" aria-hidden="true">
             <div class="stars"></div>
         </div>
         <div class="container">
@@ -296,15 +419,17 @@
                     <h3 data-i18n="contact.phone">Phone</h3>
                     <span>(+98) 9010361944</span>
                 </a>
-                <a href="https://linkedin.com/in/masoud-ghasemi-748412381" target="_blank" class="contact-item">
+                <a href="https://linkedin.com/in/masoud-ghasemi-748412381" target="_blank" rel="noopener noreferrer"
+                    class="contact-item">
                     <h3>LinkedIn</h3>
                     <span>linkedin.com/in/masoud-ghasemi-748412381</span>
                 </a>
-                <a href="https://t.me/Masoud_Ghasemi_sorna_fast" target="_blank" class="contact-item">
+                <a href="https://t.me/Masoud_Ghasemi_sorna_fast" target="_blank" rel="noopener noreferrer"
+                    class="contact-item">
                     <h3>Telegram</h3>
                     <span>@Masoud_Ghasemi_sorna_fast</span>
                 </a>
-                <a href="https://github.com/sorna-fast" target="_blank" class="contact-item">
+                <a href="https://github.com/sorna-fast" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <h3>GitHub</h3>
                     <span>sorna-fast</span>
                 </a>
