@@ -1035,7 +1035,7 @@ function populateContent() {
     // رنگ و شدت شبکه بر اساس تم فعلی (روشن/تاریک)
     const CURSOR_GRID_PRESETS = {
         dark: { color: '#64ffda', maxOpacity: 0.5, gridOpacity: 0.04, fillOpacity: 0.03 },
-        light: { color: '#1d4ed8', maxOpacity: 0.34, gridOpacity: 0.05, fillOpacity: 0.02 }
+        light: { color: '#1d4ed8', maxOpacity: 0.9, gridOpacity: 0.08, fillOpacity: 0.12 }
     };
     const cursorGridPreset = () => CURSOR_GRID_PRESETS[getTheme()] || CURSOR_GRID_PRESETS.dark;
     const initialCursorPreset = cursorGridPreset();
@@ -2098,9 +2098,9 @@ document.addEventListener('DOMContentLoaded', () => {
             colors: ['#1d4ed8', '#1e40af', '#2563eb', '#0b1220', '#3b82f6', '#1d4ed8', '#1e3a8a', '#2563eb'],
             backgroundColor: '#eef3ff',
             backgroundGlow: 0,
-            opacity: 0.62,
+            opacity: 0.85,
             lightMode: 1,
-            lightStrength: 0.62,
+            lightStrength: 0.85,
             tint: '#1e3a8a'
         }
     };
