@@ -490,7 +490,7 @@ const translations = {
                 { name: 'دیتابیس فروشگاه مواد غذایی', desc: 'دیتابیس فروشگاه مواد غذایی با تمام سفارشات و رکوردهای دیتابیس.', tags: ['مانگودی‌بی', 'دیتابیس NoSQL', 'کوئری‌های NoSQL'], url: 'https://github.com/sorna-fast/food-store-database-mongodb' }
             ]
         },
-        certificates: { title: 'گواهینامه‌ها', pause: '⏸ توقف', play: '▶ پخش', speed: '⚡ افزایش سرعت', slow: '🐢 کاهش سرعت', viewAll: '← مشاهده همه گواهینامه‌ها در گیت‌هاب', allBtn: 'همه گواهینامه‌ها', error: '⚠️ خطا در بارگذاری', notFound: 'گواهینامه‌ای یافت نشد', tryAll: '«همه گواهینامه‌ها» را انتخاب کنید' },
+        certificates: { title: 'گواهینامه‌ها', pause: '⏸ توقف', play: '▶ پخش', speed: 'افزایش سرعت', slow: 'کاهش سرعت', viewAll: '← مشاهده همه گواهینامه‌ها در گیت‌هاب', allBtn: 'همه گواهینامه‌ها', error: '⚠️ خطا در بارگذاری', notFound: 'گواهینامه‌ای یافت نشد', tryAll: '«همه گواهینامه‌ها» را انتخاب کنید' },
         about: {
             title: 'درباره من', role: 'توسعه‌دهنده بک‌اند و هوش مصنوعی',
             bio: 'پیاده‌سازی APIهای مقیاس‌پذیر، مدیریت دیتابیس و توسعه معماری‌های قدرتمند با استفاده از پایتون.<br>سابقه اثبات‌شده در ساخت مدل‌های یادگیری ماشین با دقت بیش از ۹۸٪ در پردازش تصویر و تشخیص پزشکی، با استفاده از تنسورفلو، کراس و سایکیت‌لرن.<br>مشتاق همکاری در تیم‌های نوآور برای توسعه سیستم‌های هوشمند و مقیاس‌پذیر در حوزه‌های تحلیل داده و سرویس‌های بک‌اند.',
@@ -542,7 +542,7 @@ const translations = {
                 { name: 'food-store-database-mongodb', desc: 'Lebensmittelgeschäft-Datenbank mit allen Bestellungen und Datenbankeinträgen.', tags: ['MongoDB', 'NoSQL-Datenbank', 'NoSQL-Queries'], url: 'https://github.com/sorna-fast/food-store-database-mongodb' }
             ]
         },
-        certificates: { title: 'Zertifikate', pause: '⏸ Pause', play: '▶ Abspielen', speed: '⚡ Schneller', slow: '🐢 Langsamer', viewAll: 'Alle Zertifikate auf GitHub ansehen →', allBtn: 'Alle Zertifikate', error: '⚠️ Fehler beim Laden', notFound: 'Keine Zertifikate gefunden', tryAll: 'Wählen Sie „Alle Zertifikate"' },
+        certificates: { title: 'Zertifikate', pause: '⏸ Pause', play: '▶ Abspielen', speed: 'Schneller', slow: 'Langsamer', viewAll: 'Alle Zertifikate auf GitHub ansehen →', allBtn: 'Alle Zertifikate', error: '⚠️ Fehler beim Laden', notFound: 'Keine Zertifikate gefunden', tryAll: 'Wählen Sie „Alle Zertifikate"' },
         about: {
             title: 'Über mich', role: 'Backend & KI-Entwickler',
             bio: 'Implementierung skalierbarer APIs, Datenbankmanagement und Entwicklung robuster Architekturen mit Python.<br>Nachgewiesene Erfahrung beim Aufbau von Machine-Learning-Modellen mit über 98% Genauigkeit in Bildverarbeitung und medizinischer Diagnostik mit TensorFlow, Keras und Scikit-learn.<br>Interessiert an der Zusammenarbeit in innovativen Teams zur Entwicklung intelligenter und skalierbarer Systeme in den Bereichen Datenanalyse und Backend-Dienste.',
