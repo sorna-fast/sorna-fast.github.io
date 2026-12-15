@@ -44,20 +44,6 @@ The site employs various Canvas-based animations (Lightfall, Gradient ASCII, Gho
 └── LICENSE
 ```
 
-## ⚙️ Installation and Setup
-**No external dependency installation (e.g., `npm install`) or formal build process is required.** The project runs entirely from static files.
-
-## 💻 Local Development
-To run the site locally:
-1.  Clone the repository.
-2.  Navigate to the root directory.
-3.  Execute the simple Python HTTP server command:
-    `python -m http.server 8000`
-4.  Access the website at `http://localhost:8000`.
-
-## 🚀 Build Instructions
-No formal build instructions exist; the project runs directly from static files.
-
 ## 🌐 Deployment
 This static portfolio is deployed to **GitHub Pages**.
 *   **Live Website:** https://sorna-fast.github.io/
@@ -116,21 +102,7 @@ This static portfolio is deployed to **GitHub Pages**.
 └── LICENSE
 ```
 
-## ⚙️ نصب و راه‌اندازی
-**هیچ نصب وابستگی خارجی (مانند `npm install`) یا فرآیند ساخت رسمی وجود ندارد.** پروژه کاملاً از فایل‌های استاتیک اجرا می‌شود.
-
-## 💻 توسعه محلی
-برای اجرای سایت به صورت محلی:
-1.  مخزن را کلون کنید.
-2.  به دایرکتوری ریشه بروید.
-3.  دستور ساده سرور HTTP پایتون را اجرا کنید:
-    `python -m http.server 8000`
-4.  سایت را در `http://localhost:8000` باز کنید.
-
-## 🚀 دستورالعمل‌های ساخت
-هیچ دستورالعمل ساخت رسمی وجود ندارد؛ پروژه مستقیماً از فایل‌های استاتیک اجرا می‌شود.
-
-## 🌐 استقرار
+## 🌐 Deployment
 این پرتره استاتیک در **GitHub Pages** مستقر شده است.
 *   **وب‌سایت زنده:** https://sorna-fast.github.io/
 *   **مخزن:** https://github.com/sorna-fast/sorna-fast.github.io
